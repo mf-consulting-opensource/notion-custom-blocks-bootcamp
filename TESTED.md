@@ -1,16 +1,15 @@
-# What has been tested · v0.2.0
+# What has been tested · v0.3.0
 
-Tested on 15 December 2026 on one Mac, which was already logged in to `ntn`. Everything else is **untested**. Please report what you see, and we'll help.
+Tested on 15 December 2026 on one Mac that was already logged in to `ntn`. Everything else is **untested**. Please report what you see, and we'll help.
 
 | Check | Result |
 |---|---|
-| Email prompt in an empty folder · Claude Code 2.1 CLI (Sonnet), headless rehearsal | Cloned the kit into the folder, built the focus page, read versions, ran `ntn doctor` and `ntn workers availability`, and wrote a correct, private report in about 35 s |
-| Email prompt in an empty folder · Codex CLI 0.172, headless rehearsal | Same result in about 75 s. Its sandbox blocked writing `.git`/`.agents`, so it used the ZIP. The Codex app asks the learner to approve this instead |
-| `ntn workers availability --plain` on a Workers-enabled workspace | `enabled true enabled member` was read and reported correctly. The workspace name stayed out of the report |
-| Focus pages from both agents (v0.1.0 check, same step), in Chrome | Clicking a task set the focus, and a second click moved it. No external resources |
-| `setup-check/check-tools.sh` | Correct for Node 22.22 (below), Node 24.22 (ok) and no Node (missing). Works from a path with spaces |
-| Anonymous HTTPS clone of tag `v0.2.0` and the ZIP | Checked after publishing |
+| First-run prompt in an empty `Bootcamp` folder · Claude Code 2.1 CLI (Sonnet), headless | Created `Bootcamp/notion-custom-blocks-ops` on `main`. Page, versions, `ntn doctor` and `ntn workers availability` all ran, and the report was correct and private. About 45 s. It gave the folder path and told the learner to open it on Thursday |
+| First-run prompt · Codex CLI 0.172, headless | See the release notes |
+| `/update-kit` with learner work in `initiatives/` | See the release notes |
+| Git ignores `initiatives/<name>/` and `my-setup/` | Verified with `git check-ignore`. Learner work never shows in `git status` |
+| `setup-check/check-tools.sh` | Correct for Node 22.22 (below), 24.22 (ok) and missing. Works from paths with spaces |
 
-**In the rehearsals the tester declined every install, update and login**, so these paths are written from the official instructions but **not yet exercised**: installing Node (fnm, nvm, Homebrew, the .pkg installer, winget), installing or updating `ntn`, `ntn login` with workspace selection, and the outcomes `not_eligible`, `paused_*` and `canCreateWorker = false`.
+**Declined in every rehearsal, so not yet exercised:** installing Node or `ntn`, `ntn login` and switching workspace, the blocked outcomes (`not_eligible`, `paused_*`, `canCreateWorker = false`), the "suggest Documents" branch for unsuitable folders, and the ZIP route.
 
-**Not yet tested at all:** Windows, Linux, the Claude Desktop and Codex desktop apps, a real interactive session with a learner, Claude in Chrome detection, and Claude Cowork (not supported).
+**Not tested at all:** Windows, Linux, the Claude Desktop and Codex desktop apps, Claude in Chrome detection, a real learner session, and Claude Cowork (not supported).
