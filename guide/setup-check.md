@@ -77,6 +77,15 @@ If `ntn --version` fails, propose the official install and ask first:
 
 If `ntn` is already installed, run `ntn update` with permission. Then run `ntn --version` again.
 
+**Make `ntn` findable.** On many Macs, `/usr/local/bin` doesn't exist, so the installer falls back to `~/.local/bin`, which usually isn't on the PATH yet. If `ntn --version` says "not found" after a successful install:
+
+1. Confirm it with `~/.local/bin/ntn --version`.
+2. Ask: *"May I add one line to your shell settings (`~/.zshrc` on macOS, `~/.bashrc` on Linux) so `ntn` works in every new terminal?"* The line is `export PATH="$HOME/.local/bin:$PATH"`. Add it only if it isn't there already.
+3. If the learner says no, or the change is blocked, give them the exact line to paste themselves.
+4. For the rest of this check, call `~/.local/bin/ntn` by its full path.
+
+On Windows, winget sets up the PATH itself. A restart of the app is enough.
+
 ## Step 4 · Notion workspace
 
 1. Run `ntn doctor`. It shows the CLI version, the default workspace and whether Workers access works. Never show a token.
