@@ -31,7 +31,7 @@ Otherwise, the learner started from the workshop email prompt in an empty folder
 - Without Git, on macOS or Linux: `curl -fsSL -o kit.zip https://github.com/mf-consulting-opensource/notion-custom-blocks-bootcamp/archive/refs/tags/v0.2.0.zip`, unzip it, move the contents of the unzipped folder into the current folder, then delete `kit.zip`.
 - Without Git, on Windows (PowerShell): use `Invoke-WebRequest` with the same URL and `-OutFile kit.zip`, then `Expand-Archive kit.zip`, and move the contents the same way.
 
-Then continue with this guide from the downloaded copy. Tell the learner that on Thursday they should open this same folder.
+In Codex, writing the hidden `.git` and `.agents` folders may need the learner's approval. Ask for it. If you can't get it, use the ZIP route. Then continue with this guide from the downloaded copy. Tell the learner that on Thursday they should open this same folder.
 
 ## Step 1 · Local preview
 

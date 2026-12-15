@@ -9,7 +9,7 @@ Welcome to the Notion Custom Blocks Bootcamp kit. This release does one job: it 
 
 > Set up my computer for the Notion Custom Blocks Bootcamp. Download the workshop kit from https://github.com/mf-consulting-opensource/notion-custom-blocks-bootcamp (release v0.2.0) directly into this folder, not into a subfolder. Then read START-HERE.md and run the setup check in guide/setup-check.md with me. Ask me before you install anything or sign in.
 
-That's it. The agent takes you through the rest.
+That's it. The agent takes you through the rest. Codex may ask you to approve the download, because it writes hidden `.git` and `.agents` folders. Please allow it.
 
 ## Already have the folder?
 
