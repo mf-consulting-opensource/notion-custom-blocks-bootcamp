@@ -1,9 +1,13 @@
-# Your personal files stay on your computer
+# Your own work stays on your computer and never conflicts with kit updates.
+# Everything in initiatives/ is yours, except the shared README and template.
+initiatives/*
+!initiatives/README.md
+!initiatives/_template/
 my-setup/
-my-project/
 readiness.txt
 .env
 .env.*
+.ntn/
 node_modules/
 .DS_Store
 Thumbs.db

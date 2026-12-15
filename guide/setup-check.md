@@ -15,23 +15,28 @@ Fix what you can along the way. Ask before each change.
 - Use only the official sources named in this guide. Never use `sudo` yourself. If an installer needs an administrator password, the learner types it into the installer or the system prompt. Never type it into chat.
 - Never ask for, read, print or store passwords, tokens, API keys or login codes. Never run `ntn auth token`. If a login shows a confirmation code, the learner compares it in their own browser.
 - Don't create, deploy or delete Workers, databases or pages. Don't change Notion settings. This check only *reads* Notion.
-- Write learner files only to `my-setup/`, which Git ignores. Never overwrite an existing file without asking.
+- Write learner files only to `my-setup/` and `initiatives/`, which Git ignores. Never overwrite an existing file without asking.
 - Use plain language, one small step at a time. Accept "unsure". Mark anything you didn't actually observe as `unknown`.
 - **Local session required.** If you're running in a cloud or web sandbox, or in a virtual machine that can't install software on the learner's own computer, stop. Explain that this check must run in **Claude Desktop → Code** with a local folder, or in the **Codex app** on their computer. (Claude Cowork is not supported for this check.)
 - If two attempts at a step fail, or one step takes more than five minutes, stop working on it. Record it under "needs help" and move on.
 
-## Step 0 · Get the kit (only if it isn't here yet)
+## Step 0 · Find or create the ops folder
 
-If `START-HERE.md` is in the current folder, skip this step.
+The kit lives in a folder called **`notion-custom-blocks-ops`**. The learner keeps it long term: it holds the bootcamp materials and every custom block they build afterwards.
 
-Otherwise, the learner started from the workshop email prompt in an empty folder. Get the kit **into the current folder**:
+Decide where it goes:
 
-- If Git is available: `git clone --branch v0.2.0 https://github.com/mf-consulting-opensource/notion-custom-blocks-bootcamp.git .`
-  - If the folder isn't empty, clone into a subfolder called `notion-custom-blocks-bootcamp` instead.
-- Without Git, on macOS or Linux: `curl -fsSL -o kit.zip https://github.com/mf-consulting-opensource/notion-custom-blocks-bootcamp/archive/refs/tags/v0.2.0.zip`, unzip it, move the contents of the unzipped folder into the current folder, then delete `kit.zip`.
-- Without Git, on Windows (PowerShell): use `Invoke-WebRequest` with the same URL and `-OutFile kit.zip`, then `Expand-Archive kit.zip`, and move the contents the same way.
+1. If the current folder **is** `notion-custom-blocks-ops`, or contains one, use it. If it's already a working kit, run `guide/update-kit.md` instead of downloading again.
+2. Otherwise, if the current folder is a sensible place for projects (for example a `Bootcamp`, `Projects`, `Code` or `Developer` folder), create it there.
+3. Otherwise (the home folder, Desktop, Downloads, a system folder or a cloud-synced folder with sync conflicts), suggest `Documents/notion-custom-blocks-ops` and ask the learner before creating it.
 
-In Codex, writing the hidden `.git` and `.agents` folders may need the learner's approval. Ask for it. If you can't get it, use the ZIP route. Then continue with this guide from the downloaded copy. Tell the learner that on Thursday they should open this same folder.
+Get the kit (the `main` branch, so it can be updated later):
+
+- With Git: `git clone https://github.com/mf-consulting-opensource/notion-custom-blocks-bootcamp.git notion-custom-blocks-ops`
+- Without Git: download `https://github.com/mf-consulting-opensource/notion-custom-blocks-bootcamp/archive/refs/heads/main.zip`, unpack it, rename the unpacked folder to `notion-custom-blocks-ops` and delete the ZIP. (macOS and Linux: `curl -fsSL -o` and `unzip`. Windows: `Invoke-WebRequest -OutFile` and `Expand-Archive`.)
+- In Codex, writing `.git` and `.agents` may need the learner's approval. Ask for it. If you can't get it, use the ZIP route.
+
+**Run every later command from inside `notion-custom-blocks-ops`.** If the session was started somewhere else, `cd` into it for each command, or use its full path.
 
 ## Step 1 · Local preview
 
@@ -109,6 +114,8 @@ Remind them not to include company names or private details.
 Copy `setup-check/readiness-template.txt` to `my-setup/readiness.txt` and fill it in. Add the kit version from `VERSION`. Leave out names, email addresses, workspace names, company names, file paths, IDs and raw command output.
 
 Show the report in the chat, then end with:
+
+- **Where the folder is:** give the full path of `notion-custom-blocks-ops`. Say: *"On Thursday, open this folder in Claude Desktop → Code (or the Codex app). Then /setup-check, /update-kit and the workshop commands will work there."*
 
 - One verdict line: **Ready for everything**, **Ready to prototype, deployment blocked: <reason>**, or **Needs help: <first failed step>**.
 - *"Please email this report to hello@matthiasfrank-consulting.com, whether everything worked or not. It helps us prepare and fix problems before Thursday."* The learner sends it themselves. Never send email for them.

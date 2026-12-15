@@ -1,42 +1,29 @@
-# Notion Custom Blocks Bootcamp · learner kit
+# Notion Custom Blocks ops kit
 
-Materials for the Notion Custom Blocks Bootcamp, 17 December 2026. The current release (**v0.2.0**) contains the participant **setup check**. It gets a computer ready for the workshop, including Node, the Notion CLI and a Workers permission check.
+The learner kit for the **Notion Custom Blocks Bootcamp** (17 December 2026), and a long-term home for the custom blocks you build afterwards.
 
-**→ Begin with [START-HERE.md](START-HERE.md).**
+**→ Begin with [START-HERE.md](START-HERE.md).** It has the one prompt that sets everything up.
 
-## Quick start
+## How it's organised
 
 ```
-git clone --branch v0.2.0 https://github.com/mf-consulting-opensource/notion-custom-blocks-bootcamp.git
+notion-custom-blocks-ops/
+  START-HERE.md       First run, daily use, updates
+  AGENTS.md           Rules for Codex and other agents
+  CLAUDE.md           The same rules, for Claude Code
+  bootcamp/           Workshop materials, delivered through "update my kit"
+  initiatives/        Your own custom blocks, one folder each (ignored by Git)
+    _template/        Copied for each new initiative
+  guide/              The shared procedures: setup check, update kit
+  setup-check/        The version check script and the report template
+  .claude/skills/     /setup-check and /update-kit for Claude Code
+  .agents/skills/     $setup-check and $update-kit for Codex
 ```
 
-No Git? [Download the ZIP](https://github.com/mf-consulting-opensource/notion-custom-blocks-bootcamp/archive/refs/tags/v0.2.0.zip) instead.
+Learners clone `main`, so they can update with `git pull`. Their own work lives in ignored folders, so updates never conflict. Tags (`v0.1.0`, `v0.2.0`, `v0.3.0` and so on) are restore points.
 
-Easiest: paste the one prompt from [START-HERE.md](START-HERE.md) into Claude Desktop → Code (or the Codex app) in an empty local folder. Or open the folder in a **local** session and run:
-
-- Claude Code: `/setup-check`
-- Codex: `$setup-check`
-- Any agent: `Read START-HERE.md and run the setup check in guide/setup-check.md.`
-
-## What's inside
-
-| Path | Purpose |
-|---|---|
-| `START-HERE.md` | Learner instructions |
-| `guide/setup-check.md` | The single shared setup-check procedure |
-| `.claude/skills/setup-check/` | Claude Code entry point (`/setup-check`) |
-| `.agents/skills/setup-check/` | Codex entry point (`$setup-check`) |
-| `setup-check/check-tools.sh` | Read-only version check for macOS and Linux. Installs happen only through the guide, with permission |
-| `setup-check/readiness-template.txt` | Report format |
-| `AGENTS.md`, `CLAUDE.md` | Agent rules: local only, no installs, no credentials |
-| `TESTED.md` | What has and hasn't been verified |
-
-The workshop skills are project-local, and no skills are installed globally. The setup check may install Node and the Notion CLI, but only after the learner agrees to each install, and only from official installers.
-
-## Tested so far
-
-See [TESTED.md](TESTED.md) for exactly what has been verified and what hasn't. Please don't assume an untested combination works. If it doesn't, the report tells us where to help.
+Skills are project-local, and nothing is installed globally. The setup check may install Node and the Notion CLI, but only after the learner agrees to each install, and only from official sources. See [TESTED.md](TESTED.md) for what has been verified.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The workshop examples build on [mf-consulting-opensource/notion-custom-blocks](https://github.com/mf-consulting-opensource/notion-custom-blocks), which is also MIT.
+MIT. See [LICENSE](LICENSE). The examples build on [mf-consulting-opensource/notion-custom-blocks](https://github.com/mf-consulting-opensource/notion-custom-blocks), which is also MIT.
