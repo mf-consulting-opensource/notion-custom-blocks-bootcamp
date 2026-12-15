@@ -3,21 +3,27 @@ Kit version: <from VERSION>
 Computer: macOS | Windows | Linux | unknown
 Coding app: Claude Code | Codex | other | unknown
 
-LOCAL PREVIEW (tested by the setup check)
+LOCAL PREVIEW
 Agent created the page in a local folder: yes | no
 Focus change seen in the browser: yes | no | unsure | unknown
-Node: <version> (ok | below 22.23.4 | missing)
+Browser control (Claude in Chrome): connected | not connected | n/a
+
+TOOLS (after any updates)
+Node: <version> (ok | below 22.23.4 | missing) [updated today: yes | no | declined]
 npm: <version> (ok | below 10.9.9 | missing)
+ntn CLI: <version> | missing [installed or updated today: yes | no | declined]
 Git: <version> | missing (optional)
 
-NOTION DEPLOYMENT (self-reported, not tested)
-ntn CLI: <version> | missing (only needed for deployment)
-Business or Enterprise plan: yes | no | unsure
-Allowed to create Workers: yes | no | unsure
-Can edit a test page: yes | no | unsure
+NOTION WORKSPACE (checked with ntn, workspace name left out)
+Logged in with ntn: yes | no | declined
+Learner confirmed it is the right workspace: yes | no | unsure
+workersAvailability: enabled | not_eligible | paused_by_owner | paused_by_notion | unknown
+canCreateWorker: true | false | unknown
+customBlocksAvailability: enabled | not_enabled | paused_by_notion | unknown
+membershipType: <value> | unknown
 
 PROJECT
 Workflow to improve: <one short line, no company names> | start page (default)
 First thing I need help with: <one short line> | nothing yet
 
-Summary: Local preview ready | Prototyping ready, build later | Needs help: <first step that failed>
+Verdict: Ready for everything | Ready to prototype, deployment blocked: <reason> | Needs help: <first failed step>

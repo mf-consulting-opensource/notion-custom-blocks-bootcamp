@@ -1,86 +1,114 @@
 # Setup check · shared guide
 
-This is the single source for the setup check. `/setup-check` (Claude Code), `$setup-check` (Codex) and the plain-language prompt in START-HERE.md all lead here.
+This is the single source for the setup check. `/setup-check` (Claude Code), `$setup-check` (Codex), the plain-language prompt in START-HERE.md and the prompt in the workshop email all lead here.
 
-**Goal (about 10 minutes):** show the learner that their coding agent can build something in a local folder and that it works in their browser. Then record what they will need on Thursday, kept in two separate parts:
+**Goal (about 15–25 minutes):** get this computer fully ready for Thursday, then write a short report. The report records two things separately:
 
-1. **Local preview.** This is everything needed to prototype. It gets tested here.
-2. **Notion deployment.** This is needed only to deploy a block to a workspace. It is **self-reported** here and not tested.
+1. **Local preview.** The agent can build in a local folder, and the result works in the learner's browser.
+2. **Notion deployment.** Node, npm and the Notion CLI (`ntn`) are installed and current. The learner is logged in to the right workspace, and that workspace lets them create Workers and custom blocks.
 
-Success in part 1 tells you nothing about part 2. Keep them separate in what you say and in the report.
+Fix what you can along the way. Ask before each change.
 
 ## Rules for the agent
 
-- Work only inside this kit folder. Write new files only to `my-setup/` (Git ignores this folder).
-- Don't install, update or uninstall anything. Don't change settings, sign in, open Notion, access any workspace, deploy, publish or send anything.
-- Never ask for passwords, tokens, API keys, email addresses, screenshots or work data. If the learner offers them, tell them you don't need them.
-- If this is not a local session (for example, a cloud or web sandbox that can't open files on their computer), stop. Explain how to switch: in **Claude Desktop → Code**, choose a local folder. In the **Codex app**, open the folder locally. Then ask them to run the check again.
-- Use plain language. Ask one small group of questions at a time. Accept "unsure" as an answer, and mark anything you didn't actually test as `unknown`.
-- If the learner already did the emailed prep check and has a `readiness.txt`, offer to reuse it. In that case, only fill gaps. Don't make them repeat steps.
+- **Ask before every install, update or sign-in.** Say what you'll run, why, and what it changes. Then wait for a clear yes. If the learner says no, record it and carry on.
+- Use only the official sources named in this guide. Never use `sudo` yourself. If an installer needs an administrator password, the learner types it into the installer or the system prompt. Never type it into chat.
+- Never ask for, read, print or store passwords, tokens, API keys or login codes. Never run `ntn auth token`. If a login shows a confirmation code, the learner compares it in their own browser.
+- Don't create, deploy or delete Workers, databases or pages. Don't change Notion settings. This check only *reads* Notion.
+- Write learner files only to `my-setup/`, which Git ignores. Never overwrite an existing file without asking.
+- Use plain language, one small step at a time. Accept "unsure". Mark anything you didn't actually observe as `unknown`.
+- **Local session required.** If you're running in a cloud or web sandbox, or in a virtual machine that can't install software on the learner's own computer, stop. Explain that this check must run in **Claude Desktop → Code** with a local folder, or in the **Codex app** on their computer. (Claude Cowork is not supported for this check.)
+- If two attempts at a step fail, or one step takes more than five minutes, stop working on it. Record it under "needs help" and move on.
 
-## Steps
+## Step 0 · Get the kit (only if it isn't here yet)
 
-### 1 · Confirm the local folder
+If `START-HERE.md` is in the current folder, skip this step.
 
-Check that `START-HERE.md` exists in the current working folder. If it doesn't, the learner opened the wrong folder. Tell them to open the folder that contains `START-HERE.md`.
+Otherwise, the learner started from the workshop email prompt in an empty folder. Get the kit **into the current folder**:
 
-### 2 · Build the focus page
+- If Git is available: `git clone --branch v0.2.0 https://github.com/mf-consulting-opensource/notion-custom-blocks-bootcamp.git .`
+  - If the folder isn't empty, clone into a subfolder called `notion-custom-blocks-bootcamp` instead.
+- Without Git, on macOS or Linux: `curl -fsSL -o kit.zip https://github.com/mf-consulting-opensource/notion-custom-blocks-bootcamp/archive/refs/tags/v0.2.0.zip`, unzip it, move the contents of the unzipped folder into the current folder, then delete `kit.zip`.
+- Without Git, on Windows (PowerShell): use `Invoke-WebRequest` with the same URL and `-OutFile kit.zip`, then `Expand-Archive kit.zip`, and move the contents the same way.
 
-Create `my-setup/index.html`. If that file already exists, don't overwrite it. Ask whether to reuse it or to create `my-setup/index-2.html`.
+Then continue with this guide from the downloaded copy. Tell the learner that on Thursday they should open this same folder.
 
-- Use one standalone file with inline CSS and JavaScript. Use no external resources: no CDNs, fonts, images from the web or network calls.
-- Show three fictional tasks, for example "Draft the weekly update", "Review the onboarding checklist" and "Plan Friday's demo".
-- Each task has a button that chooses it as **today's focus**. Choosing a task shows it clearly as the focus. Choosing another task moves the focus. Choosing a focus doesn't complete anything.
+## Step 1 · Local preview
+
+Create `my-setup/index.html`, unless it already exists. If it does, ask whether to reuse it or create `my-setup/index-2.html`.
+
+- Use one standalone file with inline CSS and JavaScript, and no external resources or network calls.
+- Show three fictional tasks, each with a button that makes it **today's focus**. Choosing another task moves the focus. Choosing a focus never completes a task.
 - Make it readable and keyboard accessible.
 
-Tell the learner how to open the file:
+Open it for the learner (`open` on macOS, `start` on Windows, `xdg-open` on Linux), or tell them to double-click it. Ask: **"Click a task's focus button. What changed on the page?"** Record yes, no or unsure.
 
-- macOS: `open my-setup/index.html`, or double-click the file in Finder.
-- Windows: double-click the file in File Explorer, or run `start my-setup\index.html`.
-- Linux: `xdg-open my-setup/index.html`.
+## Step 2 · Node and npm
 
-You may run the open command for them if your permissions allow it. Then ask: **"Click a task's focus button. What changed on the page?"** Record yes, no or unsure.
+On macOS or Linux, run `sh setup-check/check-tools.sh`. Elsewhere, run `node -v`, `npm -v`, `ntn --version` and `git --version` one at a time.
 
-If it doesn't work, give one hint and retry once. After that, record the result and move on. Don't spend the whole check on it.
+You need **Node 22.23.4 or newer** (Node 24 LTS recommended) and **npm 10.9.9 or newer**. npm comes with Node.
 
-### 3 · Check tools (read only)
+If Node is missing or too old, propose **one** of these and ask first:
 
-- macOS or Linux: run `sh setup-check/check-tools.sh` and use its output.
-- Windows or anything else: run `node -v`, `npm -v`, `ntn --version` and `git --version` one at a time. Treat a "not recognized" or "not found" error as `missing`.
+| Situation | Command |
+|---|---|
+| `fnm` is installed | `fnm install 24 && fnm default 24` |
+| `nvm` is installed | `nvm install 24 && nvm alias default 24` |
+| macOS with Homebrew (`brew -v` works) | `brew install node` |
+| macOS without Homebrew | Open https://nodejs.org/en/download, download the macOS Installer (.pkg) for the LTS version and run it. The learner clicks through it |
+| Windows | `winget install --exact --id OpenJS.NodeJS.LTS` (the learner approves the Windows prompt) |
+| Linux | Use the distribution's instructions on https://nodejs.org/en/download, or ask for help |
 
-Compare against these thresholds (from the Daylight example's `engines` field):
+Check the versions again afterwards. If the new version doesn't show up, the app needs a restart. Tell the learner to quit and reopen the app, open this folder and type the setup-check command again. The check picks up where it left off.
 
-| Tool | Needed for | Minimum |
+## Step 3 · Notion CLI (`ntn`)
+
+If `ntn --version` fails, propose the official install and ask first:
+
+- macOS or Linux: `curl -fsSL https://ntn.dev | bash`. If it can't write to `/usr/local/bin`: `curl -fsSL https://ntn.dev | NTN_INSTALL_DIR="$HOME/.local/bin" bash`.
+- Windows (x64): `winget install --exact --id Notion.ntn`
+- Any OS, once Node works: `npm install --global ntn`
+
+If `ntn` is already installed, run `ntn update` with permission. Then run `ntn --version` again.
+
+## Step 4 · Notion workspace
+
+1. Run `ntn doctor`. It shows the CLI version, the default workspace and whether Workers access works. Never show a token.
+2. **Not logged in?** Explain: *"This opens your browser so you can sign in to Notion and pick the workspace you'll use for the workshop. Check that the code in the browser matches the one shown here."* With permission, run `ntn login`. The learner finishes in the browser. Then run `ntn doctor` again.
+3. **Confirm the workspace.** Tell the learner the workspace name `ntn doctor` shows, and ask: *"Is this the workspace you want to use on Thursday?"* If not, run `ntn login` again (with permission) and choose another or "Authenticate with new workspace". Don't put the workspace name in the report.
+4. **Check Workers permission.** Run `ntn workers availability --plain`. It prints four columns: `workersAvailability`, `canCreateWorker`, `customBlocksAvailability` and `membershipType`. Interpret them like this:
+
+| Result | Meaning | What to tell the learner |
 |---|---|---|
-| Node | Thursday's local build | 22.23.4 (Node 24 LTS recommended) |
-| npm | Thursday's local build | 10.9.9 (comes with Node) |
-| ntn (Notion CLI) | Deployment only | any; may be missing today |
-| Git | Optional, for cloning and updates | any; the ZIP download works without it |
+| `enabled`, `true`, `enabled` | **Deployment ready** | You can deploy custom blocks to this workspace |
+| `workersAvailability` = `not_eligible` | This workspace's plan doesn't include Workers | Use a Business or Enterprise workspace, or prototype only and watch the live deployment |
+| `paused_by_owner` | A workspace owner switched Workers off | Ask a workspace owner to turn Workers back on |
+| `paused_by_notion` (either column) | Notion paused it | Nothing to fix locally. Report it |
+| `canCreateWorker` = `false` | Workers exist here, but this account may not create them | Ask a workspace owner or admin for permission to create Workers. Mention your membership type |
+| `customBlocksAvailability` = `not_enabled` | Custom blocks aren't available in this workspace | Report it. Matthias will help |
+| Guest or restricted membership, or login refused | The CLI can't act for guests | Ask an admin to upgrade your role, or use another workspace |
 
-If Node or npm is missing or below the minimum, say: *"That's fine for prototyping today. Before Thursday's build step, install Node 24 LTS from nodejs.org. If you'd like help, bring it to the setup clinic."* Don't install anything yourself.
+Only the learner or their admin can change workspace settings. Never try to change them yourself.
 
-### 4 · Ask the learner (one message, "unsure" is fine)
+## Step 5 · Browser control (optional)
+
+This step is only for Claude. If tools named `mcp__claude-in-chrome__*` are available, note "browser control: connected". If not, mention once: *"Optional: install the Claude in Chrome extension so I can see and click your prototypes in the browser. It isn't required."* Don't install it for them. Codex users skip this step.
+
+## Step 6 · A few questions (one message, "unsure" is fine)
 
 1. Which computer are you on: macOS, Windows or Linux?
-2. Which coding app: Claude Code (Claude Desktop → Code, or the CLI), Codex, or something else?
-3. Does your Notion workspace use the Business or Enterprise plan?
-4. Do you know whether you're allowed to create Workers in that workspace (for example, as an owner, or with an admin's approval)?
-5. Can you edit a test page there?
-6. Which workflow would you like to improve? If nothing comes to mind, we'll build a start page that helps you choose your first task.
-7. What's the first thing you'd like help with?
+2. Which coding app are you using?
+3. Which workflow would you like to improve? If nothing comes to mind, we'll build a start page that helps you choose your first task.
+4. What's the first thing you'd like help with?
 
-Remind them not to share company names or private work details. A short description is enough.
+Remind them not to include company names or private details.
 
-### 5 · Write and show the report
+## Step 7 · Report
 
-Copy `setup-check/readiness-template.txt` to `my-setup/readiness.txt` and fill it in. Add the kit version from `VERSION`. Leave out names, email addresses, company names, file paths, usernames and raw command output.
+Copy `setup-check/readiness-template.txt` to `my-setup/readiness.txt` and fill it in. Add the kit version from `VERSION`. Leave out names, email addresses, workspace names, company names, file paths, IDs and raw command output.
 
-Show the finished report in the chat. Tell the learner to copy it into their reply to the workshop email. **Don't send it yourself.**
+Show the report in the chat, then end with:
 
-End by saying which part is ready:
-
-- **Local preview ready:** the focus change was seen, and Node and npm are OK.
-- **Prototyping ready, build later:** the focus change was seen, but Node or npm needs an update before Thursday's build.
-- **Needs help:** say the first step that didn't work, in one line.
-
-Remind them that the Notion deployment answers are self-reported. They don't block the workshop: everyone can prototype locally, and deployment is demonstrated live.
+- One verdict line: **Ready for everything**, **Ready to prototype, deployment blocked: <reason>**, or **Needs help: <first failed step>**.
+- *"Please email this report to hello@matthiasfrank-consulting.com, whether everything worked or not. It helps us prepare and fix problems before Thursday."* The learner sends it themselves. Never send email for them.
