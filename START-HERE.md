@@ -13,7 +13,7 @@ Choose one:
   git clone --branch v0.1.0 https://github.com/mf-consulting-opensource/notion-custom-blocks-bootcamp.git
   ```
 
-You don't need a GitHub account for either option.
+You don't need a GitHub account for either option. Git may print a note about "detached HEAD". That's expected and fine.
 
 ## 2 · Open it in your coding agent, locally
 
