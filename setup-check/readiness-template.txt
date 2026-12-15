@@ -1,0 +1,23 @@
+Notion Custom Blocks Bootcamp · readiness report
+Kit version: <from VERSION>
+Computer: macOS | Windows | Linux | unknown
+Coding app: Claude Code | Codex | other | unknown
+
+LOCAL PREVIEW (tested by the setup check)
+Agent created the page in a local folder: yes | no
+Focus change seen in the browser: yes | no | unsure | unknown
+Node: <version> (ok | below 22.23.4 | missing)
+npm: <version> (ok | below 10.9.9 | missing)
+Git: <version> | missing (optional)
+
+NOTION DEPLOYMENT (self-reported, not tested)
+ntn CLI: <version> | missing (only needed for deployment)
+Business or Enterprise plan: yes | no | unsure
+Allowed to create Workers: yes | no | unsure
+Can edit a test page: yes | no | unsure
+
+PROJECT
+Workflow to improve: <one short line, no company names> | start page (default)
+First thing I need help with: <one short line> | nothing yet
+
+Summary: Local preview ready | Prototyping ready, build later | Needs help: <first step that failed>

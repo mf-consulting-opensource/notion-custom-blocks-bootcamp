@@ -1,0 +1,9 @@
+# Your personal files stay on your computer
+my-setup/
+my-project/
+readiness.txt
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
