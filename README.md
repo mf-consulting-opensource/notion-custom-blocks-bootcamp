@@ -22,6 +22,8 @@ notion-custom-blocks-ops/
 
 Learners clone `main`, so they can update with `git pull`. Their own work lives in ignored folders, so updates never conflict. Tags (`v0.1.0`, `v0.2.0`, `v0.3.0` and so on) are restore points.
 
+Maintainers: see [MAINTAINING.md](MAINTAINING.md) before pushing to `main`.
+
 Skills are project-local, and nothing is installed globally. The setup check may install Node and the Notion CLI, but only after the learner agrees to each install, and only from official sources. See [TESTED.md](TESTED.md) for what has been verified.
 
 ## License
