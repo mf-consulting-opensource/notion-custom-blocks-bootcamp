@@ -7,7 +7,7 @@ Welcome to the Notion Custom Blocks Bootcamp kit. This release does one job: it 
 1. Open **Claude Desktop → Code** and choose a new, empty local folder called `Bootcamp`. Or open that folder in the **Codex app**.
 2. Paste this prompt:
 
-> Set up my computer for the Notion Custom Blocks Bootcamp. Download the workshop kit from https://github.com/mf-consulting-opensource/notion-custom-blocks-bootcamp (release v0.2.0) into this folder, then read START-HERE.md and run the setup check in guide/setup-check.md with me. Ask me before you install anything or sign in.
+> Set up my computer for the Notion Custom Blocks Bootcamp. Download the workshop kit from https://github.com/mf-consulting-opensource/notion-custom-blocks-bootcamp (release v0.2.0) directly into this folder, not into a subfolder. Then read START-HERE.md and run the setup check in guide/setup-check.md with me. Ask me before you install anything or sign in.
 
 That's it. The agent takes you through the rest.
 
