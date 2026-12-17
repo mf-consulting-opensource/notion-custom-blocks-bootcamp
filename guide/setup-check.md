@@ -90,8 +90,8 @@ On Windows, winget sets up the PATH itself. A restart of the app is enough.
 ## Step 4 · Notion workspace
 
 1. Run `ntn doctor`. It shows the CLI version, the default workspace and whether Workers access works. Never show a token.
-2. **Not logged in?** Explain: *"This opens your browser so you can sign in to Notion and pick the workspace you'll use for the workshop. Check that the code in the browser matches the one shown here."* With permission, run `ntn login`. The learner finishes in the browser. Then run `ntn doctor` again.
-3. **Confirm the workspace.** Tell the learner the workspace name `ntn doctor` shows, and ask: *"Is this the workspace you want to use on Thursday?"* If not, run `ntn login` again (with permission) and choose another or "Authenticate with new workspace". Don't put the workspace name in the report.
+2. **Not logged in?** Ask the learner to **run `ntn login` in Terminal** themselves (in the Claude Code CLI they can type `! ntn login`). Explain: *"This opens your browser so you can sign in to Notion and pick the workspace you'll use for the workshop. Check that the code in the browser matches the one in Terminal, then tell me when you're done."* Then run `ntn doctor` again.
+3. **Confirm the workspace.** Tell the learner the workspace name `ntn doctor` shows, and ask: *"Is this the workspace you want to use for the workshop?"* If not, ask them to run `ntn login` in Terminal again and choose another workspace or "Authenticate with new workspace". Don't put the workspace name in the report.
 4. **Check Workers permission.** Run `ntn workers availability --plain`. It prints four columns: `workersAvailability`, `canCreateWorker`, `customBlocksAvailability` and `membershipType`. Interpret them like this:
 
 | Result | Meaning | What to tell the learner |

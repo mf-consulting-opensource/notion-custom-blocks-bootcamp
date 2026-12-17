@@ -1,6 +1,6 @@
 # Demo mode · your own Daylight in one go (for the agent)
 
-The learner watches the whole loop once, quickly: four questions, an automatic plan, a personal working build in local sample mode. No prototypes, no design debate, no deployment. While you work, the instructor explains what happens under the hood, so **do not ask anything after the four questions** unless you are blocked. Target: answers in by minute 3, working preview by minute 15.
+The learner watches the whole loop once, quickly: four questions, an automatic plan, a personal working build checked in the local preview, then deployed onto a page in their Notion. No prototypes, no design debate. While you work, the instructor explains what happens under the hood, so **do not ask anything after the four questions** unless you are blocked. Target: answers in by minute 3, working preview by minute 15, on their Notion page by minute 20 where their workspace allows it.
 
 Ground rules: `guide/START.md` (read once). Then follow this file exactly. Don't read other guide files, don't explore the repository, don't look up the public Daylight example.
 
@@ -24,11 +24,11 @@ Otherwise send this message, nearly word for word, then wait:
 >
 > **4. Calm or playful?** *(Default: calm)*
 >
-> When you answer, I build it straight away. That includes installing the starter's packages **inside your initiative folder** (local only: nothing global, no sign-in, nothing in Notion).
+> When you answer, I build it straight away. That includes installing the starter's packages **inside your initiative folder** (local only: nothing global, no sign-in). Once it works locally, I'll ask you one question: where in Notion it should go.
 
 Accept free text. Map each answer to the nearest option and say which. Don't ask follow-ups; fill gaps with the defaults.
 
-The learner's answer is their **yes** to the local `npm install` in `I/block/` (the kit's rule "install only with a yes" is met by it). Don't ask again. Anything global, any sign-in or anything touching Notion still needs its own yes, and the demo never needs one.
+The learner's answer is their **yes** to the local `npm install` in `I/block/` (the kit's rule "install only with a yes" is met by it). Don't ask again. Anything global or any sign-in still needs its own yes. Notion is touched only in step 5, after the learner answers its one question.
 
 ## 2 · Save the answers and the plan (no confirmation)
 
@@ -65,7 +65,7 @@ Run these from the kit root. Use the learner's OS shell; on Windows use the Powe
    - Real `<button>` elements, visible focus outline, works with keyboard. Long titles wrap. Works from 700 px wide up.
    - No network requests, no new npm packages, no external fonts. System font stacks only.
 6. In `I/block/` run `npm run check`, then `npm test`, then `npm run build:block`. Fix your own files until all three pass. Don't edit the data layer to make checks pass; if a check fails there, report it.
-7. Start the preview **in the background**: your background-command feature, or `nohup npm run dev > preview.log 2>&1 &` (Windows: `Start-Process npm -ArgumentList 'run','dev' -RedirectStandardOutput preview.log`). It writes sample data, then runs the local dev shell; no Notion login needed. Read the URL from its output (usually `http://localhost:9873`). Leave it running.
+7. Start the preview **detached**, so it outlives your own background tasks (agent background tasks can be killed after about 10 minutes, and the learner's preview would vanish): macOS/Linux `nohup npm run dev > preview.log 2>&1 &`, Windows `Start-Process npm -ArgumentList 'run','dev' -RedirectStandardOutput preview.log -WindowStyle Hidden`. Don't use your app's background-task feature for it. It writes sample data, then runs the local dev shell; no Notion login needed. Read the URL from its output (usually `http://localhost:9873`). Leave it running.
 
 ## 4 · Hand over to the learner
 
@@ -76,13 +76,37 @@ Send one short message:
 > The gear button (**Workspace**) → **Focus** shows the Focus "database": one row for today, updated when you change your mind. That row is what Notion would store.
 > The local preview keeps changes in memory; refreshing the browser resets the sample data. That's expected.
 > Want to see an empty day? Tell me and I'll run `npm run sample -- --empty` (the preview reloads by itself; `npm run sample` brings the tasks back).
-> Next, in Room 2: "Help me prototype my start page."
 
 Then write `I/HANDOFF.md`: `Mode: demo`, the four answers, files written, check results with times, preview command, what to click, anything unfinished. Under 30 lines.
 
-Don't offer comparison with the public Daylight example; the instructor reveals it after everyone has seen their own build. Don't deploy.
+Don't offer comparison with the public Daylight example; the instructor reveals it after everyone has seen their own build.
+
+In the same message as the hand-over, ask the step 5 question (below), so the learner can click the preview and answer it in one go.
 
 If the learner reports a problem, fix it in their `App.tsx` / `styles.css` only, rerun `npm run check`; the preview reloads by itself.
+
+## 5 · Put it in Notion (one question, then deploy)
+
+Before asking, check quietly in `I/block/` (no writes): `ntn whoami`, then `ntn workers availability --json`. If either fails (not logged in, `customBlocksAvailability` not `enabled`, `canCreateWorker` not `true`, no network), **don't ask and don't retry**. Say plainly: "Your Notion workspace can't take custom blocks from here (<not logged in | plan or permission | offline>), so your local preview is today's result. Everything is saved; the setup check (`/setup-check`) or `finish/README.md` gets you there later." Record it in HANDOFF.md and skip to the closing line below.
+
+Otherwise ask, as the last lines of the hand-over message:
+
+> **Where should it go in Notion?** Paste the link of a page you'd like it on (••• → Copy link), or say **"new page"** and I'll create a private page for you called *Notion Custom Blocks Bootcamp*. It will hold your block and its two small databases (Tasks with a few invented sample tasks, and Focus). Only you can see it. Or say "skip" to keep it local.
+
+The answer is the go. "skip", "no" or silence → stay local. Then, from `I/block/`, one line in chat before each command, stop at the first error (say what failed in one sentence, keep the local preview as the result, no retries):
+
+1. **The page.**
+   - Link given → the page id is the 32 hex characters at the end of the link.
+   - "new page" (or "you decide") → create a private top-level page: `ntn pages create --content $'---\ntitle: Notion Custom Blocks Bootcamp\n---\nYour workshop page. Made by the custom block demo.' --json` and read its id from the output. (Same call through the API: `ntn api v1/pages -d '{"parent":{"workspace":true},"properties":{"title":{"title":[{"text":{"content":"Notion Custom Blocks Bootcamp"}}]}}}'`.) If HANDOFF.md says an earlier run already created that page, don't make a second one: ask the learner to paste its link.
+2. **The Worker.** Name: `daylight-<first name or "me">`, lowercase, hyphens. `ntn workers list` first: if that name exists and this folder has no `workers.json`, add `-2`. Then `ntn workers deploy --name <name>`.
+3. **The databases, bound to the block.** `NOTION_PARENT_PAGE_ID=<page id> npm run setup -- --seed` (Windows: `$env:NOTION_PARENT_PAGE_ID="<page id>"; npm run setup -- --seed`). It creates **Tasks** (with invented sample tasks dated today) and **Focus** on that page and binds them.
+4. **The block on the page.** `ntn workers customblocks make --key my-day --target <page id> --json`. It creates a custom page under their page; read its link from the output.
+5. Tell the learner:
+   > It's in Notion: <link>. The first time you'll see **Review access** (your profile, Tasks, Focus): click **Allow**. Then pick a focus and open the **Focus** database on your page: one row for today. Reload: still there.
+
+Record in HANDOFF.md only "deployed: yes, <date>, page: new private page | your page" (never links, ids or names). If the learner later reports a problem in Notion, fix it locally, rerun the checks, then `ntn workers deploy` (no name the second time).
+
+Closing line, deployed or not: "Next, in Room 2: *Help me prototype my start page.*"
 
 ## Fallback · no Node or install failed
 

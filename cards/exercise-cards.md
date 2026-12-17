@@ -11,6 +11,7 @@ Open the `notion-custom-blocks-ops` folder itself in your agent (Claude Code or 
 3. Approve the agent's commands if asked. Then **come back to the main room**; it keeps building while we look under the hood.
 
 When it says *Ready*: open the link, **Layout → Page**, pick a focus, change your mind, check nothing got ticked done.
+Then answer its one question: paste a page link, or say **"new page"** (it makes a private page *Notion Custom Blocks Bootcamp*). If your workspace can't take custom blocks yet, the local preview is your result.
 
 ---
 

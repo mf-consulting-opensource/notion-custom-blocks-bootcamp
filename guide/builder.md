@@ -1,5 +1,7 @@
 # Builder · the chosen design on the Worker starter (for the agent)
 
+The learner's yes to the plan is the yes for everything in this file (copy, local `npm install`, build, checks, preview). Don't ask again, and don't ask about Notion here.
+
 Input: `I/PLAN.md`, `I/decisions.md` (chosen variant, design rules, data mapping), the chosen prototype in `I/prototypes/`, and `BRAND.md` / `DESIGN.md` at the kit root if they exist. Read all of them before writing UI. When the design rules and your taste differ, the rules win.
 
 ## Daylight-shaped (Tasks + Focus): the guaranteed path
@@ -15,7 +17,7 @@ Input: `I/PLAN.md`, `I/decisions.md` (chosen variant, design rules, data mapping
 7. Learner's name in the greeting: set `NAME` in `blocks/my-day/src/config.ts`. Their time zone: `ZONE` there.
 8. Always: focus never completes; completing is separate and undoable; empty day; loading / `day.failure` / `day.notice`; real buttons and visible keyboard focus; long titles wrap; readable over the picture; works from 700 px; no network, no new packages, system fonts. The landscape must actually show (read the note at the top of `styles.css`: no `z-index: -1` backdrop).
 9. Run `npm run check`, `npm test`, `npm run build:block` until they pass. Never edit the data layer (`useDay.ts`, `tasks.ts`, `focusStore.ts`, `focus.ts`, `task.ts`, `day.ts`, `dates.ts`, `session.ts`, `manifest.ts`) to make a check pass; report it instead.
-10. Start the preview **in the background** (`nohup npm run dev > preview.log 2>&1 &`, Windows `Start-Process npm -ArgumentList 'run','dev' -RedirectStandardOutput preview.log`) and read its URL.
+10. Start the preview **detached**, so it outlives your own background tasks (agent background tasks can be killed after about 10 minutes, and the learner's preview would vanish): macOS/Linux `nohup npm run dev > preview.log 2>&1 &`, Windows `Start-Process npm -ArgumentList 'run','dev' -RedirectStandardOutput preview.log -WindowStyle Hidden`. Don't use your app's background-task feature for it. Read its URL from `preview.log`.
 
 Record in `I/HANDOFF.md`: files written, check results with times, preview URL command. Then hand over to the Checker.
 

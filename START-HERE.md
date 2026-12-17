@@ -8,7 +8,7 @@ Open **Claude Desktop → Code** in any local folder. A folder for your projects
 
 > Set up my computer for the Notion Custom Blocks Bootcamp. If this folder is called notion-custom-blocks-ops or contains one, use that and update it. Otherwise create notion-custom-blocks-ops here if this is a sensible place for projects; if it isn't (for example my home folder, Desktop or Downloads), suggest a place in Documents and ask me first. Get the kit with: git clone https://github.com/mf-consulting-opensource/notion-custom-blocks-bootcamp.git notion-custom-blocks-ops (if Git is missing, download https://github.com/mf-consulting-opensource/notion-custom-blocks-bootcamp/archive/refs/heads/main.zip and unpack it as notion-custom-blocks-ops instead). Then read START-HERE.md in that folder and run the setup check in guide/setup-check.md with me. Ask me before you install anything or sign in.
 
-The agent finds a good place for the folder, downloads the kit, builds a tiny test page, installs or updates Node and the Notion CLI (asking you first), logs you in to Notion and checks that your workspace can deploy custom blocks. Codex may ask you to approve the download, because it writes hidden `.git` and `.agents` folders. Please allow it.
+The agent finds a good place for the folder, downloads the kit, builds a tiny test page, installs or updates Node and the Notion CLI (asking you first), asks you to run `ntn login` in Terminal to sign in to Notion, and checks that your workspace can deploy custom blocks. Codex may ask you to approve the download, because it writes hidden `.git` and `.agents` folders. Please allow it.
 
 At the end, **please email the short report to hello@matthiasfrank-consulting.com**, whether everything worked or not.
 
@@ -27,7 +27,7 @@ Open the `notion-custom-blocks-ops` folder in Claude Desktop → Code or Codex a
 
 | Room | Say | What happens |
 |---|---|---|
-| 1 · Demo | "Walk me through the custom block demo." | Four quick questions, then the agent plans and builds a start page you can click, on your computer |
+| 1 · Demo | "Walk me through the custom block demo." | Four questions → the agent builds and checks a start page → puts it on a page you name, or by default a new private "Notion Custom Blocks Bootcamp" page. If your workspace can't deploy, the local preview is your result |
 | 2 · Prototype | "Help me prototype my start page." | Several switchable designs of one moment. You click through, pick one and say why |
 | 3 · Your own | "Help me build my own custom block." | The agent grills you one question at a time (talking is fine), checks your existing databases first and builds with you |
 | 3 · Challenge | "Build a social scheduler" | A bigger brief: an ideas database, a content calendar with drag and drop, and simulated publishing |

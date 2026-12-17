@@ -8,7 +8,7 @@ Run `npm run check`, `npm test`, `npm run build:block`. Record each result with 
 
 ## 2 · Look at it yourself
 
-If you can drive a browser (a browser tool, or a headless script), open the preview URL, choose **Layout → Page** in the bottom bar, and check: the landscape shows (not hidden behind a white background), text is readable, the first action from the brief works, nothing completes by choosing focus. Take a screenshot if you can. If you can't drive a browser, skip to step 3.
+If you can drive a browser (a browser tool, or a headless script; give a headless browser a profile in a temporary folder such as `mktemp -d`, never inside the kit or `block/`), open the preview URL, choose **Layout → Page** in the bottom bar, and check: the landscape shows (not hidden behind a white background), text is readable, the first action from the brief works, nothing completes by choosing focus. Take a screenshot if you can. If you can't drive a browser, skip to step 3.
 
 ## 3 · The learner clicks (this is what turns the gate green)
 

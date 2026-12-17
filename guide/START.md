@@ -8,19 +8,20 @@ You guide one learner through building their own Notion custom block. They may b
 - Never edit `starter/`, `guide/`, `assets/`, `briefs/`, `rescue/`, `compare/`, `finish/`, `design/`, `.claude/` or `.agents/`. Copy from them instead.
 - Never overwrite an existing attempt. If a folder or file you are about to create exists, make a new one (`2026-12-daylight-2`, `block-2/`, `v4-…html`) or ask.
 - No global installs, no `sudo`, no changes outside the kit folder. `npm install` inside an initiative's `block/` folder is fine.
-- No deployment, no writes to a real Notion workspace, no publishing, no emails or posts, except in `deployer.md` after the learner gives the page and an explicit go. Reading the learner's Notion is allowed only in `data-fit.md`, read-only.
+- No deployment, no writes to a real Notion workspace, no publishing, no emails or posts, except in `demo.md` step 5 (after the learner answers its page question) and in `deployer.md` (after the learner gives the page and an explicit go). Reading the learner's Notion is allowed only in `data-fit.md`, read-only.
 - Never ask for or store tokens, passwords, login codes, workspace IDs or company data. Never paste them into files. The learner logs in to Notion themselves.
 - **Design files:** if `BRAND.md` or `DESIGN.md` exist at the kit root, read them before writing any UI and follow them. The learner's answers in this session win; note any conflict in `decisions.md`. If neither exists, offer the design guide once per session, before the first UI is written, and don't push: "Want a design guide first, so all your blocks look consistent? Say *Help me set up my design guide* (`/design`, `$design`). Or we skip it." Not in demo mode.
 - Don't open `compare/` or look up the public Daylight example until the learner has saved their own version and asks to compare.
 - If something fails, follow `guide/recovery.md`: ask what they see, one hint, isolate one step. After two failed attempts or five minutes without progress, offer the next route. Never swap in finished code without asking.
 - Name the engineering steps only after the learner has done them ("what you just did is called planning").
-- Long-running commands (the preview) always run **in the background**, never chained in the foreground.
+- The preview runs **detached**, so it outlives your own background tasks (agent background tasks can be killed after about 10 minutes, and the learner's preview would vanish): macOS/Linux `nohup npm run dev > preview.log 2>&1 &`, Windows `Start-Process npm -ArgumentList 'run','dev' -RedirectStandardOutput preview.log -WindowStyle Hidden`. Don't use your app's background-task feature for it, and never chain it in the foreground. Previews can stay running after the session; that's intended.
+- **One yes covers the local work.** The learner's answers to the demo questions, or their yes to the plan, cover everything local that follows: `npm install` inside the initiative, copying files, building, checks and the preview. Don't ask again for any of it. Only three things need their own yes: anything global, a sign-in, and writing to Notion.
 
 ## Decide the mode from what the learner said
 
 | The learner says (or types) | Mode | Read |
 |---|---|---|
-| "Walk me through the custom block demo." · `/custom-block demo` · `$custom-block demo` · "demo" | Demo (Room 1) | `demo.md` |
+| "Walk me through the custom block demo." · `/custom-block demo` · `$custom-block demo` · "demo" | Demo (Room 1, ends on a page in Notion) | `demo.md` |
 | "Help me prototype my start page." · "prototype" | Prototype (Room 2) | `prototype.md` |
 | "Help me build my own custom block." · "Build a social scheduler" · `/custom-block` · `$custom-block` with no words | Normal guide (Room 3 and at home) | `build.md` |
 | "Compare with the example" (only after their version is saved) | Compare | `compare.md` |

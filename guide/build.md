@@ -33,7 +33,7 @@ Ask **one question per message**, each with a concrete default. Skip what's alre
 1. **What do you want to build?** Three routes: *your own idea* (one bounded workflow), *Daylight* (`briefs/daylight.md`), or *the social scheduler* (`briefs/social-scheduler.md`). Own idea: check it's bounded: one person, one moment, one first action, data that fits in at most two or three small tables. Too big → help cut it to the smallest moment that proves it.
 2. **Who opens it, and when?** The person and the moment.
 3. **What's the first thing they do?** One action.
-4. **What do you already keep in Notion for this?** Databases, rough names. (Don't look yet; that's the data fit.)
+4. **What do you already keep in Notion for this?** Databases, rough names. In the same message, ask the data-fit permission question from `data-fit.md` step 3 (read-only look, or *skip* → new databases). This is the only time you ask it.
 5. **How would a colleague know it worked, without your help?**
 
 **Prototype inside the grill.** After question 3, build two or three quick versions with `prototype.md` (skip its "ask once" question unless the learner wants to choose; default *wildly different*, 3 versions). Keep asking questions 4–5 while they click. When they pick, save the choice as `prototype.md` step 5 says.
@@ -55,7 +55,7 @@ Write `I/PLAN.md` and show it. Under 15 lines:
 - **Deploy:** "only with your page and your go."
 - **Rollback:** delete the block folder; prototypes stay untouched.
 
-Ask the learner to confirm. If the conversation is long, suggest a fresh session now: "Everything is saved. Open a new session and say *Help me build my own custom block*; it picks up here."
+Ask the learner to confirm. Their yes ("go ahead", "build it") is the yes for the whole Builder and Checker: local install, build, checks, preview. Don't ask again until the Deployer. If the conversation is long, suggest a fresh session now: "Everything is saved. Open a new session and say *Help me build my own custom block*; it picks up here."
 
 ## 4 · Builder
 

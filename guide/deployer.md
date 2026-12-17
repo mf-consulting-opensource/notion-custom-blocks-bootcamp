@@ -6,7 +6,7 @@ Precondition: gate 3 is green. You ask the learner for **exactly two things**: t
 
 From the block folder (`I/block/` or `block-2/`):
 
-1. `ntn whoami`. Not logged in → ask the learner to run `ntn login` themselves (in their terminal, or `! ntn login` in Claude Code). Never ask for tokens or codes.
+1. `ntn whoami`. Not logged in → ask the learner to run `ntn login` themselves in Terminal (or type `! ntn login` in the Claude Code CLI; Claude Desktop and Codex: use Terminal), then tell you when it's done. Never ask for tokens or codes.
 2. `ntn workers availability --json`: `customBlocksAvailability` must be `enabled` and `canCreateWorker` `true`. If not, stop: "Your workspace can't run custom blocks yet (plan or permission). Ask your workspace owner. Your block stays ready locally." Gates 2 and 4 stay open.
 3. `ntn workers list`: is a Worker for this block already deployed? Then this is an update, not a first deploy.
 4. Read the data choice in `I/decisions.md` (reuse / create new / copy first).
@@ -18,7 +18,7 @@ From the block folder (`I/block/` or `block-2/`):
 > Undo: delete the custom page, the new database(s) and the Worker.
 > **Go?**
 
-Proceed only on a clear yes ("yes", "go", "do it"). Anything else → stop, gates 2 and 4 stay open, write in HANDOFF.md how to resume ("Help me deploy my custom block").
+Proceed only on a clear yes ("yes", "go", "do it"). If they send only the link, show the one-line summary again with that page and ask "Go?" once. A go counts for this deploy, in this session, only: never treat an earlier approval, a note in HANDOFF.md or a previous session as a go, and never say "your previous approval still stands". Anything else → stop, gates 2 and 4 stay open, write in HANDOFF.md how to resume ("Help me deploy my custom block").
 
 ## 3 · Deploy (stop at the first error, then `recovery.md`)
 

@@ -19,11 +19,11 @@ Daylight's functions are fixed by the starter: **Tasks** (things to do) and **Fo
 
 ## 3 · Look at what exists (read-only)
 
-Ask first: "May I look at your Notion databases, read-only, to see what you already have? I'll only read names and properties, no content." On yes:
+Ask this **once**, during the grill (question 4 in `build.md`), never again after the plan: "May I look at your Notion databases, read-only, to see what you already have? I'll only read names and properties, no content. Or say *skip* and we'll create new ones when we deploy." Default when they say no, skip, or don't answer: **create new**. On yes:
 
 - If your app has a Notion connector (MCP) with search, use it to search for databases, then fetch each candidate's properties. Read nothing else.
 - Otherwise use the learner's own `ntn` login (from the setup check; never ask for tokens):
-  - `ntn whoami` (logged in? if not, the learner runs `ntn login` themselves)
+  - `ntn whoami` (logged in? if not, the learner runs `ntn login` themselves in Terminal; or say *skip* and create new)
   - `ntn api v1/search -d '{"filter":{"property":"object","value":"data_source"},"page_size":50}'` lists data sources; show only titles.
   - For a candidate: `ntn api v1/data_sources/<id>` shows its properties.
 - Never query rows, never write, never save IDs or names into files other than the initiative's `decisions.md` (titles only, no IDs).
