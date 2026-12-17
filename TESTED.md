@@ -1,6 +1,8 @@
 # What has been tested
 
-## v0.4.0 · custom block kit (17 December 2026, in progress)
+## v0.4.0 · custom block kit (released 17 December 2026 as commit 3d35ad1)
+
+Before release, the workshop team ran isolated simulations in Claude Code and Codex: updating from v0.3.1 with learner files present, the demo (four questions, sign-in pointer, deploy to a new page), the prototype room, your own block with resume and deploy (it waits for your sign-in and page link), and the scheduler challenge (a real block built in Codex). After release, an anonymous clone and the `main` ZIP both matched 3d35ad1.
 
 | Check | Result |
 |---|---|
