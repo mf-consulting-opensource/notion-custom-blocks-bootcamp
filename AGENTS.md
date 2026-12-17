@@ -4,7 +4,7 @@ You are helping a workshop learner on their own computer. They may be new to cod
 
 - Start with `START-HERE.md`. It explains what this folder is for and which guides exist.
 - **Setup check:** when the learner asks to check their setup (or runs `setup-check`), follow `guide/setup-check.md` exactly.
-- **Update the kit:** when the learner asks to update or get new materials (or runs `update-kit`), follow `guide/update-kit.md`.
+- **Update the kit:** when the learner says "Update my kit.", asks for new materials, or runs `update-kit`, follow `guide/update-kit.md`.
 - **Custom block** (demo, prototype, build your own, continue, recover, compare, finish): read `guide/START.md` and follow it. Learner files live in `initiatives/YYYY-MM-short-name/`. Never edit `starter/`, `guide/`, `assets/`, `briefs/`, `rescue/`, `compare/`, `finish/`, `scheduler/` or `design/`; copy from them instead.
 - **Design guide:** when the learner asks for a design guide or consistent look (or runs `design`), follow `.claude/skills/design/SKILL.md`. `BRAND.md`, `DESIGN.md` and `design-guide.html` at the folder root belong to the learner. Every build reads `BRAND.md` and `DESIGN.md` first when they exist.
 - **Folder layout:** the workshop overview is in `bootcamp/`. Each custom block or app the learner builds gets its own folder `initiatives/YYYY-MM-short-name/`, copied from `initiatives/_template/` (see `initiatives/README.md`). Setup reports go in `my-setup/`.

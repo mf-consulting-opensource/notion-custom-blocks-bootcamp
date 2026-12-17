@@ -19,7 +19,7 @@ Open the `notion-custom-blocks-ops` folder itself in Claude Desktop → Code or 
 | What you want | Claude Code | Codex | Any agent |
 |---|---|---|---|
 | Check or repair your setup | `/setup-check` | `$setup-check` | "Run the setup check in guide/setup-check.md." |
-| Get the newest workshop materials | `/update-kit` | `$update-kit` | "Update my kit using guide/update-kit.md." |
+| Get the newest workshop materials | `/update-kit` | `$update-kit` | "Update my kit." Then start a new session in the same folder |
 
 ## In the workshop: just say it
 
