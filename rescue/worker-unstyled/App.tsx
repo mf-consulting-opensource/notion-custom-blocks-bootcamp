@@ -1,5 +1,5 @@
 // Rescue checkpoint: a working, deliberately unstyled interface on the starter's data layer.
-// Copy it ONLY on request, into your own build: my-project/<app>/blocks/my-day/src/App.tsx (keep a copy of yours first).
+// Copy it ONLY on request, into your own build: initiatives/<name>/block/blocks/my-day/src/App.tsx (keep a copy of yours first).
 // It proves the data round trip (pick, change, complete, undo, empty day). The design is still yours to make.
 import { useDay } from "./useDay.ts"
 

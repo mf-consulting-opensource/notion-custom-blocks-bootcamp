@@ -1,47 +1,45 @@
 # Exercise cards (print or paste into the breakout room chat)
 
----
-
-## Card 1 · Demo room (15 min) — your own Daylight
-
-1. Open this folder in your agent (Claude Code or Codex), in a **local** session.
-2. Type **`/custom-block demo`** (Claude Code) or **`$custom-block demo`** (Codex).
-   No skills showing? Paste: *"Read guide/demo.md and run demo mode for my custom block."*
-3. Answer the three questions (letters are fine, or "defaults"). Open `assets/landscapes/index.html` to pick a picture.
-4. Approve the agent's commands if asked. Then **come back to the main room** — it keeps building while we look under the hood.
-
-When it says *Ready*: open the link, **Layout → Page**, pick a focus, change it, check nothing got ticked done.
+Open the `notion-custom-blocks-ops` folder itself in your agent (Claude Code or Codex), in a **local** session. Then say the sentence. Shortcuts in brackets.
 
 ---
 
-## Card 2 · Prototype room (25 min) — design it properly
+## Card 1 · Room 1 · Demo (15 min)
 
-1. Type **`/custom-block`** or **`$custom-block`** (no "demo"). Choose Daylight or your one bounded workflow.
-2. Answer the three questions.
-3. Get **version A** fast. Click it. Then ask for **B and C that behave differently** (not just colours).
-4. Click every version: pick, change, complete, empty day (`?empty`).
-5. **You** choose. Tell the agent your design rules in your own words.
+1. Say: **"Walk me through the custom block demo."** (`/custom-block demo` · `$custom-block demo`)
+2. Answer the **four questions** in one reply, or say "defaults": who opens it and when · a landscape (`assets/landscapes/index.html`) · the first thing you do on it · calm or playful.
+3. Approve the agent's commands if asked. Then **come back to the main room**; it keeps building while we look under the hood.
 
-Bring back: a screenshot of your favourite version and one sentence on why.
+When it says *Ready*: open the link, **Layout → Page**, pick a focus, change your mind, check nothing got ticked done.
 
 ---
 
-## Card 3 · Partner test (10 min)
+## Card 2 · Room 2 · Prototype (25 min)
 
-Swap screens. Without coaching, your partner tries: *find today's tasks, pick one, switch focus.*
-Owner: stay silent, write down **one** hesitation. Then fix it, or save it as your next change.
+1. Say: **"Help me prototype my start page."** (`/custom-block prototype` · `$custom-block prototype`)
+2. Answer once: **wildly different, or fine-tuned?**
+3. Open `prototypes/index.html` in your initiative. Click every version: pick, change your mind, tick one done, try `?empty`.
+4. **You** choose. Tell the agent which one and **why**, in one sentence. A mix is fine.
 
----
-
-## Card 4 · Scheduler challenge (10–15 min)
-
-*"Can you move my queued Thursday post to Friday morning?"*
-Predict: which part of the UI, which record, what must the outside service confirm, what shows on failure?
-Details: `scheduler/README.md`. Publishing is simulated; never connect a real account.
+Bring back: a screenshot of your favourite version and the sentence.
 
 ---
 
-## Card 5 · Finish at home
+## Card 3 · Room 3 · Your own block (40 min)
 
-`finish/README.md` — deploy to a workspace where you're allowed to. Your agent stops before every step that writes to Notion.
-Resume any time: `/custom-block` · `$custom-block` · or *"Read START-HERE.md and guide me through my custom block. Continue from my last verified step if there is one."*
+1. Say: **"Help me build my own custom block."** (`/custom-block` · `$custom-block`). Or: "Build a social scheduler."
+2. **Talk.** Long, messy answers are good; use dictation. One question at a time.
+3. Click the quick prototypes while it asks. Let it look at your databases (read-only) before it proposes anything.
+4. Watch the board: Database fits · Worker deployed · Block built and checked · On your page. Deploying needs your page and your **go**.
+
+---
+
+## Card 4 · Partner test (10 min)
+
+Swap screens. Without coaching, your partner tries the success check from the brief (Daylight: *find today's tasks, pick one, switch focus*). Owner: stay silent, write down **one** hesitation. Then fix it, or save it as your next change.
+
+---
+
+## Card 5 · At home
+
+Say the same sentence again. The agent reads your `HANDOFF.md` and picks up where you left off. To deploy: "Help me deploy my custom block." Without an agent: `finish/README.md`.

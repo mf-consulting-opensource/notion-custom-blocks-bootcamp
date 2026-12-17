@@ -16,7 +16,7 @@ Your starter's data layer (`useDay.ts` and the files it uses) comes from that ex
 
 What did each make easy? Where did you hesitate?
 
-## Write it down (`my-project/compare.md`)
+## Write it down (`initiatives/<name>/compare.md`)
 
 - **Keep** — what yours does better, for you
 - **Borrow** — one or two ideas worth taking

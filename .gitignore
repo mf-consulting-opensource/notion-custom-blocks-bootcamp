@@ -26,7 +26,4 @@ workers.*.json
 .notion-ids.json
 .env
 .env.*
-# Learner work stays local
-my-project/*
-!my-project/README.md
 # <<< kit-content

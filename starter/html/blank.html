@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My prototype</title>
 <!-- Neutral starting point. No installs, no network: open this file in a browser.
-     Copy it into my-project/ and adjust the relative paths below to where the copy lives. -->
-<script src="../../starter/html/sample-data.js"></script>
-<script src="../../starter/html/focus-store.js"></script>
+     Copy it, sample-data.js and focus-store.js into initiatives/<name>/prototypes/ (all three side by side). -->
+<script src="sample-data.js"></script>
+<script src="focus-store.js"></script>
 <style>
   /* Your styles. */
 </style>
@@ -15,7 +15,7 @@
 <body>
 <main id="app"></main>
 <script>
-  // Picture: ../../assets/landscapes/<key>-2560.webp   Data: SAMPLE.tasks, SAMPLE.today   Focus: FocusStore
+  // Picture (from initiatives/<name>/prototypes/): ../../../assets/landscapes/<key>-2560.webp   Data: SAMPLE.tasks, SAMPLE.today   Focus: FocusStore
   const app = document.getElementById("app")
   const focus = FocusStore.get(SAMPLE.today)
   app.textContent = `${SAMPLE.tasks.length} sample tasks. Focus: ${focus ? focus.title : "none"}. Your design goes here.`

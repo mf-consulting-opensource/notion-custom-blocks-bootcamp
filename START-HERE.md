@@ -30,9 +30,12 @@ Open the `notion-custom-blocks-ops` folder in Claude Desktop → Code or Codex a
 | 1 · Demo | "Walk me through the custom block demo." | Four quick questions, then the agent plans and builds a start page you can click, on your computer |
 | 2 · Prototype | "Help me prototype my start page." | Several switchable designs of one moment. You click through, pick one and say why |
 | 3 · Your own | "Help me build my own custom block." | The agent grills you one question at a time (talking is fine), checks your existing databases first and builds with you |
+| 3 · Challenge | "Build a social scheduler" | A bigger brief: an ideas database, a content calendar with drag and drop, and simulated publishing |
 | Design guide | "Help me set up my design guide." | Writes `BRAND.md` and `DESIGN.md`, so every block you build looks consistent |
 
-Shortcuts: `/custom-block demo`, `/custom-block` and `/design` in Claude Code; `$custom-block demo`, `$custom-block` and `$design` in Codex. At home, say the same sentence again. The agent picks up where you left off.
+Shortcuts: `/custom-block demo`, `/custom-block prototype`, `/custom-block` and `/design` in Claude Code; `$custom-block demo`, `$custom-block prototype`, `$custom-block` and `$design` in Codex.
+
+**At home:** say the same sentence again and the agent picks up where you left off. When you're ready to put a block into your workspace, say "Help me deploy my custom block." It asks for the page and your go before it changes anything in Notion.
 
 ## What's in here
 

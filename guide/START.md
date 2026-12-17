@@ -4,48 +4,41 @@ You guide one learner through building their own Notion custom block. They may b
 
 ## Ground rules (all modes)
 
-- Work only inside this repository. Learner work goes in `my-project/`. Never edit `starter/`, `guide/`, `briefs/`, `assets/`, `rescue/`, `compare/` or `finish/`. Copy from them instead.
-- Never overwrite an existing attempt. If the folder you are about to create already exists, make a new one (`app-2`, `prototype-2.html`) or ask.
-- No global installs, no `sudo`, no changes outside this folder. `npm install` inside a project folder in `my-project/` is fine.
-- No deployment, no `ntn login`, no writes to a real Notion workspace, no publishing, no emails or posts. The only exception is `guide/10-deploy.md`, after the learner explicitly confirms there.
-- Never ask for or store tokens, passwords, account names, workspace URLs or company data. Never paste them into files.
-- Do not open `compare/` or look up the public Daylight example until the learner has saved their own version and asks to compare (`guide/09-compare.md`).
+- Work from the kit root (the folder with `START-HERE.md`, `guide/`, `starter/` and `initiatives/`). Learner work goes in **one initiative folder**, `initiatives/YYYY-MM-short-name/`, copied from `initiatives/_template/` (if the template is missing, create `README.md`, `decisions.md`, `HANDOFF.md`, `prototypes/` and `block/` yourself). Use the current year and month.
+- Never edit `starter/`, `guide/`, `assets/`, `briefs/`, `rescue/`, `compare/`, `finish/`, `design/`, `.claude/` or `.agents/`. Copy from them instead.
+- Never overwrite an existing attempt. If a folder or file you are about to create exists, make a new one (`2026-12-daylight-2`, `block-2/`, `v4-…html`) or ask.
+- No global installs, no `sudo`, no changes outside the kit folder. `npm install` inside an initiative's `block/` folder is fine.
+- No deployment, no writes to a real Notion workspace, no publishing, no emails or posts, except in `deployer.md` after the learner gives the page and an explicit go. Reading the learner's Notion is allowed only in `data-fit.md`, read-only.
+- Never ask for or store tokens, passwords, login codes, workspace IDs or company data. Never paste them into files. The learner logs in to Notion themselves.
+- **Design files:** if `BRAND.md` or `DESIGN.md` exist at the kit root, read them before writing any UI and follow them. The learner's answers in this session win; note any conflict in `decisions.md`. If neither exists, offer the design guide once per session, before the first UI is written, and don't push: "Want a design guide first, so all your blocks look consistent? Say *Help me set up my design guide* (`/design`, `$design`). Or we skip it." Not in demo mode.
+- Don't open `compare/` or look up the public Daylight example until the learner has saved their own version and asks to compare.
 - If something fails, follow `guide/recovery.md`: ask what they see, one hint, isolate one step. After two failed attempts or five minutes without progress, offer the next route. Never swap in finished code without asking.
-- Name the engineering steps only after the learner has done them (“what you just did is called planning”).
+- Name the engineering steps only after the learner has done them ("what you just did is called planning").
+- Long-running commands (the preview) always run **in the background**, never chained in the foreground.
 
-## Decide the mode
+## Decide the mode from what the learner said
 
-- The learner said `demo` (`/custom-block demo`, `$custom-block demo`, or “demo mode”) → read `guide/demo.md` and follow it. Ignore the rest of this file.
-- Otherwise → normal guide below.
-
-## Normal guide: find the current step
-
-1. Read `my-project/HANDOFF.md` if it exists. It names the last verified step and the next action.
-2. Check the files it mentions actually exist and the last result still holds (for example, `npm run check` still passes). Trust the files, not the note. If the note is stale or missing, say what you found and offer to continue from the most recent real artifact.
-3. Tell the learner in one or two sentences where they are and what comes next. Ask before going on.
-4. Load only the step file you need:
-
-| Step | File | Done when |
+| The learner says (or types) | Mode | Read |
 |---|---|---|
-| 0 · Ready? | `guide/00-ready.md` | Local preview works, or the learner chose the no-install HTML path |
-| 1 · Ambition | `guide/01-ambition.md` | The learner picked a project: Daylight (default) or one bounded own workflow |
-| 2 · Questions | `guide/02-questions.md` | `my-project/brief.md` saved and confirmed |
-| 3 · Prototype | `guide/03-prototype.md` | `my-project/prototypes/` holds at least two switchable designs the learner clicked |
-| 4 · Design rules | `guide/04-design-rules.md` | `my-project/design-rules.md` in the learner's words, winner chosen by the learner |
-| 5 · Data | `guide/05-data.md` | `my-project/data-map.md`: what survives reload, mapped to Tasks and Focus |
-| 6 · Plan | `guide/06-plan.md` | `my-project/PLAN.md` with one observable change, its checks and rollback |
-| 7 · Work | `guide/07-work.md` | The chosen design runs on the Worker starter in local sample mode |
-| 8 · Verify | `guide/08-verify.md` | Checks pass and a human clicked the test |
-| 9 · Compare | `guide/09-compare.md` | Learner wrote keep / borrow / leave out and retested one change |
-| 10 · Deploy | `guide/10-deploy.md` | Only with explicit confirmation; otherwise hand over `finish/README.md` |
-| 11 · Beyond Notion | `guide/11-beyond-notion.md` | Scheduler transfer challenge answered |
+| "Walk me through the custom block demo." · `/custom-block demo` · `$custom-block demo` · "demo" | Demo (Room 1) | `demo.md` |
+| "Help me prototype my start page." · "prototype" | Prototype (Room 2) | `prototype.md` |
+| "Help me build my own custom block." · "Build a social scheduler" · `/custom-block` · `$custom-block` with no words | Normal guide (Room 3 and at home) | `build.md` |
+| "Compare with the example" (only after their version is saved) | Compare | `compare.md` |
+| "Continue", "where was I?", "resume", "help me deploy", "finish" | Resume | the newest initiative's `HANDOFF.md`, then the file it names |
+| "Help me set up my design guide" · `/design` · `$design` | Design guide | the design skill: `.claude/skills/design/SKILL.md` (same file for every agent) |
 
-Coming from demo mode? `my-project/demo/` holds the demo build. Leave it alone; the normal guide starts fresh in `my-project/` (step 1 can reuse the demo answers as defaults).
+All files above are in `guide/` unless a path is given. Read only the file for the current mode, then follow it exactly. When unsure which mode, ask one question: "Demo, prototype, or your own block?"
 
-At every step boundary update `my-project/HANDOFF.md` as described in `guide/handoff.md`. Suggest a fresh session at the prototype-to-build transition (between steps 4 and 5) if the conversation is long.
+## Resuming (any mode, any day)
+
+1. List `initiatives/` (ignore `README.md` and `_template/`). Pick the folder the learner names, otherwise the most recently changed one, and say which.
+2. Read its `HANDOFF.md`. Check that the files it mentions exist and the last result still holds (for example `npm run check` in `block/`). Trust the files, not the note; if they disagree, say so.
+3. Tell the learner in two sentences where they are and what comes next. Ask before going on.
+
+At home, the same sentence resumes the same work. `finish/README.md` is the person-readable version of the deploy step, for when no agent is available.
 
 ## If the agent is unavailable
 
-The learner can follow the same steps by hand: each step file starts with “What you do” for a person. The universal start message for any agent is:
+The universal message for any agent is:
 
-> Read START-HERE.md and guide me through my custom block. Continue from my last verified step if there is one.
+> Read START-HERE.md and guide/START.md, then help me with my custom block. Continue from my last verified step if there is one.

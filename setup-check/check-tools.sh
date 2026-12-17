@@ -3,8 +3,8 @@
 # Read-only: prints versions only. Installs nothing, changes nothing, sends nothing.
 # Thresholds match the Daylight example's package.json "engines" field.
 
-NODE_MIN="22.23.4"
-NPM_MIN="10.9.9"
+NODE_MIN="22.18.0"
+NPM_MIN="10.9.3"
 
 # Returns 0 if $1 >= $2 (dotted numeric versions).
 version_ge() {

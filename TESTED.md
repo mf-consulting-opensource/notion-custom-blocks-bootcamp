@@ -7,7 +7,7 @@
 | `/update-kit` from v0.3.1 to v0.4 (Claude Code, Sonnet) with learner files in `initiatives/`, `my-setup/` and a root `BRAND.md` | Fast-forward in about 15 s. All learner files untouched and nothing showed in `git status` |
 | Starter block: `npm ci`, `npm test`, `npm run check` (Node 22.22) | 19 of 19 tests pass, type check clean |
 | "Walk me through the custom block demo." in a fresh clone (Claude Code, first turn) | Routed to demo mode and asked its opening questions in one message |
-| Git ignores `initiatives/<name>/`, `my-setup/`, `my-project/`, root `BRAND.md`, `DESIGN.md`, `design-guide.html`, `starter/node_modules/` | Verified with `git check-ignore` |
+| Git ignores `initiatives/<name>/`, `my-setup/`, root `BRAND.md`, `DESIGN.md`, `design-guide.html`, `starter/node_modules/` | Verified with `git check-ignore` |
 
 **Windows, from two participants' setup reports (16 December, kit v0.3.0):** the setup check worked end to end on Windows, in Claude Code (two reports) and in the Codex app (one). Node 24 and 26 were found or updated, `ntn` 0.23.38 was installed, the Notion sign-in worked, and the Workers availability check ran. Not exercised on Windows: the custom block kit itself (starter install, local preview, demo and prototype rooms) and deployment.
 

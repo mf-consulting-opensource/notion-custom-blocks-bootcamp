@@ -2,7 +2,7 @@
 
 A working Notion Worker with a custom block called **My Day**, the Tasks and Focus data layer from the public Daylight example, and a **blank** interface. You (and your agent) design the interface.
 
-Don't edit this folder: copy it into `my-project/` first (the guide does this for you).
+Don't edit this folder: copy it into your initiative's `block/` folder (`initiatives/YYYY-MM-name/block/`) first (the guide does this for you).
 
 | You change | You leave alone |
 |---|---|
@@ -13,7 +13,7 @@ Don't edit this folder: copy it into `my-project/` first (the guide does this fo
 Everything the interface can use is listed at the top of `blocks/my-day/src/useDay.ts`.
 
 ```bash
-npm install                 # once, Node 24 recommended (22.23.4+)
+npm install                 # once, Node 24 recommended (22.18+)
 npm run dev                 # local preview with sample data; no Notion account needed
 npm run sample -- --empty    # while the preview runs: an empty day (--long: a long title; no flag: back to normal)
 npm run check && npm test && npm run build:block

@@ -53,7 +53,7 @@ Open it for the learner (`open` on macOS, `start` on Windows, `xdg-open` on Linu
 
 On macOS or Linux, run `sh setup-check/check-tools.sh`. Elsewhere, run `node -v`, `npm -v`, `ntn --version` and `git --version` one at a time.
 
-You need **Node 22.23.4 or newer** (Node 24 LTS recommended) and **npm 10.9.9 or newer**. npm comes with Node.
+You need **Node 22.18.0 or newer** (Node 24 LTS recommended) and **npm 10.9.3 or newer**. npm comes with Node.
 
 If Node is missing or too old, propose **one** of these and ask first:
 

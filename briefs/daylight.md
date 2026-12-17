@@ -10,18 +10,22 @@ You open Notion at the beginning of a busy day. Make it feel like somewhere you 
 
 One person, first thing in the morning, before the inbox. A minute or less on this page, then into the work.
 
-## Must
+## The four musts
 
-- Show today's tasks (planned for today or earlier, overdue ones recognisable) and what was already finished today.
-- Let me choose **one** focus for today and change it later. Choosing focus never completes a task.
+1. **Today's tasks.** I see what needs my attention today (planned for today or earlier, overdue ones recognisable).
+2. **One focus.** I choose one thing to focus on today.
+3. **Change my mind.** I can switch the focus later. Choosing focus never completes a task.
+4. **A landscape I like.** It feels like a place to start, and text stays readable over bright and dark pictures.
+
+## Also good
+
 - Completing a task is a separate, deliberate action, and can be undone.
 - Something sensible on an empty day.
-- Text stays readable over bright and dark landscapes.
 - Works with a keyboard and at narrow widths.
 
 ## Data (given)
 
-Tasks live in a normal Notion database, **Tasks**, so they stay editable in Notion. Today's focus is one row per day in a second database, **Focus**, pointing at one task. Details: `guide/05-data.md` (normal guide) — you do not need them to design.
+Tasks live in a normal Notion database, **Tasks**, so they stay editable in Notion. Today's focus is one row per day in a second database, **Focus**, pointing at one task. Details: `guide/data-fit.md` (normal guide). You don't need them to design.
 
 ## Visible success check
 

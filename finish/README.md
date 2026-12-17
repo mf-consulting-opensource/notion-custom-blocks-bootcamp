@@ -1,15 +1,15 @@
 # Finish on your own · deploy your block to Notion
 
-Do this after class, on a workspace where you're allowed to create Workers. Each step says what it changes. Your agent can walk you through it: `/custom-block` (Claude Code), `$custom-block` (Codex), then "help me deploy". It will stop before every step that writes to Notion.
+Do this after class, on a workspace where you're allowed to create Workers. Each step says what it changes. Your agent can walk you through it: say "Help me deploy my custom block" (or `/custom-block`, `$custom-block`). It will stop before every step that writes to Notion.
 
-Everything below runs from your build folder: `my-project/app/` (or `my-project/demo/app/`).
+Everything below runs from your build folder: `initiatives/<name>/block/` (or `block-2/`).
 
 ## Before you start
 
 | Need | Check |
 |---|---|
 | Notion **Business or Enterprise** plan, permission to create Workers | `ntn workers availability --json` shows `customBlocksAvailability: enabled` and `canCreateWorker: true` |
-| Node 24 (or 22.23.4+) and npm 10.9.9+ | `node -v`, `npm -v` |
+| Node 24 (or 22.18+) and npm 10.9.3+ | `node -v`, `npm -v` |
 | Notion CLI, logged in **by you** to the right workspace | `ntn --version`, then `ntn login` (in your own terminal), then `ntn whoami` |
 | A page you can edit, to hold the two databases | open it in Notion |
 
@@ -49,7 +49,7 @@ Never paste tokens or passwords into a chat or a file. If you're on a work accou
 
 ## Undo everything
 
-Delete the custom page, the **Tasks** and **Focus** databases, and the Worker (`ntn workers list`, then remove it in Notion's developer settings or with the CLI). Local files in `my-project/` are untouched.
+Delete the custom page, the **Tasks** and **Focus** databases, and the Worker (`ntn workers list`, then remove it in Notion's developer settings or with the CLI). Your local files in `initiatives/` are untouched.
 
 ## Change it later
 
