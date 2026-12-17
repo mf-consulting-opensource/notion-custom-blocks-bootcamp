@@ -29,8 +29,8 @@ Open the `notion-custom-blocks-ops` folder in Claude Desktop → Code or Codex a
 |---|---|---|
 | 1 · Demo | "Walk me through the custom block demo." | Five quick questions (the fifth: where in Notion) → it builds, checks and deploys to a new private page or under the page you name, with no more questions. If your workspace can't deploy, the local preview is your result |
 | 2 · Prototype | "Help me prototype my start page." | It asks wildly different or fine-tuned, plus any loose design thoughts (or skip). It builds 4 versions and a switcher; wait for Ready, then flip through with the bar at the bottom and talk through your reactions. Pick one and say why |
-| 3 · Your own | "Help me build my own custom block." | The agent grills you one question at a time (talking is fine), checks your existing databases first and builds with you |
-| 3 · Challenge | "Build a social scheduler" | A bigger brief: an ideas database, a content calendar with drag and drop, and simulated publishing |
+| 3 · Your own | "Help me build my own custom block." | The agent grills you in short rounds of numbered questions with defaults (answer them all at once, talking is fine), shows prototypes while it asks, checks your existing databases first and builds with you |
+| 3 · Challenge | "Build a social scheduler" | A bigger brief: an ideas database, a content calendar with drag and drop, and simulated publishing. Real posting through Buffer is a next step at home |
 | Design guide | "Help me set up my design guide." | Writes `BRAND.md` and `DESIGN.md`, so every block you build looks consistent |
 
 Shortcuts: `/custom-block demo`, `/custom-block prototype`, `/custom-block` and `/design` in Claude Code; `$custom-block demo`, `$custom-block prototype`, `$custom-block` and `$design` in Codex.
