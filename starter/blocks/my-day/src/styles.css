@@ -1,0 +1,4 @@
+/* Your styles. The starter ships none on purpose.
+   Heads-up: the Notion host styles give <html> a white background, so a backdrop with `z-index: -1`
+   (or a background on <body>) can end up hidden. Put the landscape on a full-size wrapper element
+   (e.g. `position: fixed; inset: 0` with z-index 0) and your content above it. */

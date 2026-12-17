@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rescue · working focus interaction (unstyled)</title>
+<!-- Rescue checkpoint. Copy ONLY on request into my-project/ (e.g. my-project/rescue-focus.html) and fix the two
+     script paths to ../starter/html/… It works offline; focus survives reload (localStorage). Add ?empty for an empty day. -->
+<script src="../../starter/html/sample-data.js"></script>
+<script src="../../starter/html/focus-store.js"></script>
+</head>
+<body>
+<main id="app"></main>
+<script>
+  const today = SAMPLE.today
+  function render() {
+    const tasks = SAMPLE.tasks.filter((t) => t.day <= today)
+    const focus = FocusStore.get(today)
+    const app = document.getElementById("app")
+    app.innerHTML = `<h1>Today</h1><h2>Focus</h2><p id="focus">${focus ? focus.title : "Nothing chosen yet."}</p>
+      <h2>Tasks</h2>${tasks.length ? "" : "<p>Nothing planned for today.</p>"}<ul id="list"></ul>
+      <p><button id="reset">Reset prototype data</button></p>`
+    const ul = document.getElementById("list")
+    for (const t of tasks) {
+      const done = FocusStore.status(t) === "Done"
+      const li = document.createElement("li")
+      li.textContent = t.title + (done ? " (done)" : "") + (focus && focus.taskKey === t.key ? " ← focus " : " ")
+      if (!done && !(focus && focus.taskKey === t.key)) {
+        const b = document.createElement("button"); b.textContent = "Make focus"
+        b.onclick = () => { FocusStore.choose(today, t); render() }; li.append(b, " ")
+      }
+      const d = document.createElement("button"); d.textContent = done ? "Undo done" : "Mark done"
+      d.onclick = () => { FocusStore.setStatus(t, done ? "Not started" : "Done"); render() }; li.append(d)
+      ul.append(li)
+    }
+    document.getElementById("reset").onclick = () => { FocusStore.reset(); render() }
+  }
+  render()
+</script>
+</body>
+</html>

@@ -21,17 +21,35 @@ Open the `notion-custom-blocks-ops` folder itself in Claude Desktop → Code or 
 | Check or repair your setup | `/setup-check` | `$setup-check` | "Run the setup check in guide/setup-check.md." |
 | Get the newest workshop materials | `/update-kit` | `$update-kit` | "Update my kit using guide/update-kit.md." |
 
+## In the workshop: just say it
+
+Open the `notion-custom-blocks-ops` folder in Claude Desktop → Code or Codex and type one of these sentences:
+
+| Room | Say | What happens |
+|---|---|---|
+| 1 · Demo | "Walk me through the custom block demo." | Four quick questions, then the agent plans and builds a start page you can click, on your computer |
+| 2 · Prototype | "Help me prototype my start page." | Several switchable designs of one moment. You click through, pick one and say why |
+| 3 · Your own | "Help me build my own custom block." | The agent grills you one question at a time (talking is fine), checks your existing databases first and builds with you |
+| Design guide | "Help me set up my design guide." | Writes `BRAND.md` and `DESIGN.md`, so every block you build looks consistent |
+
+Shortcuts: `/custom-block demo`, `/custom-block` and `/design` in Claude Code; `$custom-block demo`, `$custom-block` and `$design` in Codex. At home, say the same sentence again. The agent picks up where you left off.
+
 ## What's in here
 
 | Folder | What it holds |
 |---|---|
-| `bootcamp/` | Workshop demos, explanations and exercises. They arrive through **update my kit** |
 | `initiatives/` | Your own custom blocks, one folder each. Kit updates never touch them |
 | `my-setup/` | Your setup report. It stays on your computer |
 | `guide/` | The instructions your agent follows |
+| `starter/`, `assets/`, `briefs/` | The starter block, landscape pictures and the demo brief. Your agent copies from them |
+| `rescue/`, `compare/`, `finish/`, `scheduler/`, `cards/` | Checkpoints if you get stuck, the reveal, deploying at home, the transfer challenge and printable cards |
+| `design/` | Templates for your design guide |
+| `bootcamp/` | The workshop overview |
 
 ## Good to know
 
 - **Use a local session.** Claude Desktop → Code, the Claude Code CLI or the Codex app on your own computer. Claude Cowork and cloud sessions can't install tools on your computer.
 - **Can't deploy to your workspace?** You can still do the whole workshop. Everyone prototypes locally, and deployment is demonstrated live.
 - **Privacy:** your agent never asks for passwords, tokens or login codes. Passwords go only into your browser or the system's own prompt. The report leaves out names, workspace names and file paths.
+
+Agents: after setup, read `guide/START.md` and follow it. If the learner says "demo", follow `guide/demo.md`. For the design guide, follow `.claude/skills/design/SKILL.md`.

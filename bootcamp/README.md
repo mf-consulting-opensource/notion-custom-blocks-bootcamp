@@ -2,7 +2,7 @@
 
 Materials for the Notion Custom Blocks Bootcamp, 15:00–18:00 Berlin time.
 
-**This folder is still mostly empty.** The demos, explanations and exercises arrive just before and during the workshop. To get them, ask your agent to **"update my kit"**. Your own work in `initiatives/` is never touched by an update.
+The materials are in this kit. In the workshop, open the `notion-custom-blocks-ops` folder and say the sentence for each room (see `START-HERE.md`). If something is missing, ask your agent to **"update my kit"**. Your own work in `initiatives/` is never touched by an update.
 
 ## What happens on the day
 

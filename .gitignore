@@ -4,6 +4,10 @@ initiatives/*
 !initiatives/README.md
 !initiatives/_template/
 my-setup/
+# Your design guide is yours
+/BRAND.md
+/DESIGN.md
+/design-guide.html
 readiness.txt
 .env
 .env.*
@@ -11,3 +15,18 @@ readiness.txt
 node_modules/
 .DS_Store
 Thumbs.db
+# >>> kit-content (synced from kit tab, do not edit by hand)
+# --- custom-block kit (merge into the root .gitignore) ---
+node_modules/
+dist/
+.dev-shell/
+data/
+workers.json
+workers.*.json
+.notion-ids.json
+.env
+.env.*
+# Learner work stays local
+my-project/*
+!my-project/README.md
+# <<< kit-content
