@@ -8,7 +8,7 @@ This often runs live in the workshop, with everyone updating at once. Be quick, 
 2. **If it's a Git checkout** (a `.git` folder exists):
    a. If `git branch --show-current` prints nothing (the folder was cloned from a tag), run `git checkout main`.
    b. Run `git status --short`. If it's empty, go straight to step c. If kit files show as modified, keep the learner's version safe without asking: copy each one to `<name>.mine` next to it, then run `git checkout -- <file>` for that file. Tell the learner which `.mine` files you made.
-   c. Run `git pull --ff-only`. If it fails because of a network problem, say so in one line and stop. Never force-pull, reset or rebase.
+   c. Run `git pull --ff-only`. **In Codex**, the sandbox protects `.git`, so request approval to run this one command outside the sandbox, and tell the learner to allow it. If the pull fails for any other reason (network, no approval), say so in one line, give the learner `git pull --ff-only` to run in a terminal in this folder, and stop. Never force-pull, reset or rebase.
 3. **If it isn't a Git checkout** (it came from a ZIP):
    - Download `https://github.com/mf-consulting-opensource/notion-custom-blocks-bootcamp/archive/refs/heads/main.zip` into a temporary folder and unpack it.
    - Copy everything over the kit, **including the hidden `.claude` and `.agents` folders**. Never touch `initiatives/` (apart from `initiatives/README.md` and `initiatives/_template/`), `my-setup/`, `BRAND.md`, `DESIGN.md` or `design-guide.html`.
