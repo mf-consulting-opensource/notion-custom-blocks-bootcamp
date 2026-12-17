@@ -82,8 +82,9 @@ Run these from the kit root. Use the learner's OS shell; on Windows use the Powe
 From `I/block/`, say one short line in chat before each command. At the **first** error: stop deploying, don't retry, don't ask; the local preview is today's result. Note what failed in one sentence for the final message and HANDOFF.md, and leave anything already created in place (say which).
 
 1. **The page.** Title *Notion Custom Blocks Bootcamp*. Content: `$'---\ntitle: Notion Custom Blocks Bootcamp\n---\nYour workshop page. Made by the custom block demo.'`
-   - A (new private page): `ntn pages create --content <content> --json` (no parent: a private top-level page). Read the new page's id from the output.
-   - B (a link was given): the 32 hex characters at the end of the link are the parent. `ntn pages create --parent page:<parent id> --content <content> --json`, so everything lands in one subpage.
+   - Always use `--content=…` with an equals sign; the content starts with `---` and a space-separated value is read as an option.
+   - A (new private page): `ntn pages create --content=$'---\ntitle: Notion Custom Blocks Bootcamp\n---\nYour workshop page. Made by the custom block demo.' --json` (no parent: a private top-level page). Read the new page's id from the output.
+   - B (a link was given): the 32 hex characters at the end of the link are the parent. `ntn pages create --parent page:<parent id> --content=$'---\ntitle: Notion Custom Blocks Bootcamp\n---\nYour workshop page. Made by the custom block demo.' --json`, so everything lands in one subpage. (Windows PowerShell: the same content in double quotes with PowerShell's backtick-n for each newline, still written as `--content="…"`.)
    - If HANDOFF.md says an earlier run already created this page, don't make a second one: deploy only locally and say so.
 2. **The Worker.** Name: `daylight-<first name or "me">`, lowercase, hyphens. `ntn workers list`: if that name exists and this folder has no `workers.json`, add `-2`. Then `ntn workers deploy --name <name>`.
 3. **The databases, bound to the block.** `NOTION_PARENT_PAGE_ID=<page id> npm run setup -- --seed` (Windows: `$env:NOTION_PARENT_PAGE_ID="<page id>"; npm run setup -- --seed`). It creates **Tasks** (with invented sample tasks dated today) and **Focus** on that page and binds them.
