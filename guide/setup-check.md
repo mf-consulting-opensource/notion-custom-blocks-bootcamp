@@ -18,6 +18,7 @@ Fix what you can along the way. Ask before each change.
 - Write learner files only to `my-setup/` and `initiatives/`, which Git ignores. Never overwrite an existing file without asking.
 - Use plain language, one small step at a time. Accept "unsure". Mark anything you didn't actually observe as `unknown`.
 - **Local session required.** If you're running in a cloud or web sandbox, or in a virtual machine that can't install software on the learner's own computer, stop. Explain that this check must run in **Claude Desktop → Code** with a local folder, or in the **Codex app** on their computer. (Claude Cowork is not supported for this check.)
+- **One agent at a time.** If the learner wants to check both Claude and Codex, finish the check in one app before starting it in the other. Two installers updating Node or `ntn` at the same moment can break each other.
 - If two attempts at a step fail, or one step takes more than five minutes, stop working on it. Record it under "needs help" and move on.
 
 ## Step 0 · Find or create the ops folder
