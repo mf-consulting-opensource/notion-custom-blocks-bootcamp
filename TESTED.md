@@ -9,6 +9,8 @@
 | "Walk me through the custom block demo." in a fresh clone (Claude Code, first turn) | Routed to demo mode and asked its opening questions in one message |
 | Git ignores `initiatives/<name>/`, `my-setup/`, `my-project/`, root `BRAND.md`, `DESIGN.md`, `design-guide.html`, `starter/node_modules/` | Verified with `git check-ignore` |
 
+**Windows, from two participants' setup reports (16 December, kit v0.3.0):** the setup check worked end to end on Windows, in Claude Code (two reports) and in the Codex app (one). Node 24 and 26 were found or updated, `ntn` 0.23.38 was installed, the Notion sign-in worked, and the Workers availability check ran. Not exercised on Windows: the custom block kit itself (starter install, local preview, demo and prototype rooms) and deployment.
+
 The full room-by-room simulations follow on the release branch. Not yet exercised in v0.4: deployment (by design), Windows, the desktop apps.
 
 ## v0.3.0 · setup check
