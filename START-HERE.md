@@ -27,7 +27,7 @@ Open the `notion-custom-blocks-ops` folder in Claude Desktop → Code or Codex a
 
 | Room | Say | What happens |
 |---|---|---|
-| 1 · Demo | "Walk me through the custom block demo." | Four questions → the agent builds and checks a start page → puts it on a page you name, or by default a new private "Notion Custom Blocks Bootcamp" page. If your workspace can't deploy, the local preview is your result |
+| 1 · Demo | "Walk me through the custom block demo." | Five quick questions (the fifth: where in Notion) → it builds, checks and deploys to a new private page or under the page you name, with no more questions. If your workspace can't deploy, the local preview is your result |
 | 2 · Prototype | "Help me prototype my start page." | Several switchable designs of one moment. You click through, pick one and say why |
 | 3 · Your own | "Help me build my own custom block." | The agent grills you one question at a time (talking is fine), checks your existing databases first and builds with you |
 | 3 · Challenge | "Build a social scheduler" | A bigger brief: an ideas database, a content calendar with drag and drop, and simulated publishing |
