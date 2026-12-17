@@ -17,9 +17,9 @@ When it says *Done*: open the preview (**Layout → Page**) and your Notion page
 ## Card 2 · Room 2 · Prototype (25 min)
 
 1. Say: **"Help me prototype my start page."** (`/custom-block prototype` · `$custom-block prototype`)
-2. Answer once: **wildly different, or fine-tuned?**
-3. Open `prototypes/index.html` in your initiative. Click every version: pick, change your mind, tick one done, try `?empty`.
-4. **You** choose. Tell the agent which one and **why**, in one sentence. A mix is fine.
+2. Answer one message with two quick answers: **wildly different, or fine-tuned?** and **any design thoughts?** Brain-dump a mood, a style, a film or app you like, colours ("make it a cartoon"), or say skip.
+3. Wait until it says **Ready**. Then open `prototypes/index.html` in your initiative and flip through with the bar at the bottom (or keys 1–4). Talk as you go: what you like, what you don't, mixes, new directions. It makes a new round in the same switcher.
+4. **You** choose. Tell the agent which one and **why**, in one sentence.
 
 Bring back: a screenshot of your favourite version and the sentence.
 
