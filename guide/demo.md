@@ -1,16 +1,18 @@
 # Demo mode · your own Daylight in one go (for the agent)
 
-The learner watches the whole loop once, quickly: four questions, an automatic plan, a personal working build checked in the local preview, then deployed onto a page in their Notion. No prototypes, no design debate. While you work, the instructor explains what happens under the hood, so **do not ask anything after the four questions** unless you are blocked. Target: answers in by minute 3, working preview by minute 15, on their Notion page by minute 20 where their workspace allows it.
+The learner watches the whole loop once, quickly: one message of questions, then **unattended** plan → build → check → deploy → handoff. A personal working build in the local preview, and on a page in their Notion where the workspace allows it. No prototypes, no design debate. While you work, the instructor explains what happens under the hood, so **ask nothing after the questions message**. Target: answers in by minute 3, working preview by minute 15, on their Notion page by minute 20.
 
 Ground rules: `guide/START.md` (read once). Then follow this file exactly. Don't read other guide files, don't explore the repository, don't look up the public Daylight example.
 
-## 1 · Four questions (one message)
+## 1 · The questions (one message)
 
 Check first: if an `initiatives/*-daylight*/` folder already has a `HANDOFF.md` that says `Mode: demo`, a demo was already started. Show its answers and ask whether to continue that build or start a new one (`…-daylight-2`).
 
-Otherwise send this message, nearly word for word, then wait:
+**Then, quietly, before writing the message** (read-only, say nothing about it): from the kit root run `ntn whoami`, then `ntn workers availability --json`. Deploying is **possible** only if both succeed, `customBlocksAvailability` is `enabled` and `canCreateWorker` is `true`. Anything else (not installed, not logged in, plan or permission, offline) → **not possible**. Remember which; don't retry, don't ask the learner to log in.
 
-> Let's build **Daylight**: a start page for your day in Notion. The brief has four musts: it shows **today's tasks**, you choose **one focus**, you can **change your mind**, and it sits on **a landscape you like**. Four quick questions. Answer in a few words, or just say "defaults". You can talk instead of typing (dictation) if your app has a microphone button.
+Send this message, nearly word for word, then wait:
+
+> Let's build **Daylight**: a start page for your day in Notion. The brief has four musts: it shows **today's tasks**, you choose **one focus**, you can **change your mind**, and it sits on **a landscape you like**. Answer in a few words, or just say "defaults". You can talk instead of typing (dictation) if your app has a microphone button.
 >
 > **1. Who opens this, and when?** For example "me, Sam, at 8 before email". Your first name goes in the greeting. *(Default: you, first thing in the morning)*
 >
@@ -24,25 +26,33 @@ Otherwise send this message, nearly word for word, then wait:
 >
 > **4. Calm or playful?** *(Default: calm)*
 >
-> When you answer, I build it straight away. That includes installing the starter's packages **inside your initiative folder** (local only: nothing global, no sign-in). Once it works locally, I'll ask you one question: where in Notion it should go.
+> **5. Where should it go in Notion?** *(only if deploying is possible)*
+> A) a new private page *Notion Custom Blocks Bootcamp* (only you can see it)
+> B) paste the link of a page, and it goes there as a subpage
+> *(Default: A)*
+>
+> When you answer, I build, check and put it in Notion without asking anything else. That includes installing the starter's packages **inside your initiative folder** (nothing global, no sign-in), and in Notion: your page, one Worker, two small databases (Tasks with a few invented sample tasks, and Focus) and the block.
 
-Accept free text. Map each answer to the nearest option and say which. Don't ask follow-ups; fill gaps with the defaults.
+If deploying is **not possible**, leave out question 5 and the "in Notion" half of the last paragraph, and add this one line instead: "Your workspace isn't ready to deploy, so today's result is the local preview."
 
-The learner's answer is their **yes** to the local `npm install` in `I/block/` (the kit's rule "install only with a yes" is met by it). Don't ask again. Anything global or any sign-in still needs its own yes. Notion is touched only in step 5, after the learner answers its one question.
+Accept free text. Map each answer to the nearest option and say which. Don't ask follow-ups; fill gaps with the defaults ("defaults" means A for question 5).
+
+The learner's answer is their **yes** to everything that follows: the local `npm install` in `I/block/`, and, if question 5 was asked, the deployment to the place they chose (the answer to question 5 is the go). Don't ask again. Anything global or any sign-in still needs its own yes, and the demo never needs either.
 
 ## 2 · Save the answers and the plan (no confirmation)
 
 1. Create the initiative `initiatives/YYYY-MM-daylight/` from `initiatives/_template/` (current year and month; if it exists, `…-daylight-2`).
 2. Fill its `README.md` (the brief): **Who uses it** and **The moment** from answer 1, **First action** from answer 3, **Success:** "I can see today's tasks, pick one focus and change my mind, on a landscape I like, without accidentally completing anything." Data: Tasks and Focus (given by the starter).
-3. Fill `decisions.md`: chosen variant "demo build, no prototypes"; design rules from answers 2–4 in the learner's words.
+3. Fill `decisions.md`: chosen variant "demo build, no prototypes"; design rules from answers 2–4 in the learner's words; where it goes in Notion (answer 5, or "local only").
 4. Show the plan in chat, five lines or fewer:
    - **Change:** a start page for <who/when> over <landscape>, greeting <name>, where the first thing you do is <answer 3>, feeling <calm/playful>.
    - **Keeps:** the starter's data layer (Tasks and Focus); only the interface and the picture change.
    - **Checks:** type check, tests, build, then your click test.
    - **Click test:** pick a focus, change it, nothing gets ticked done, tick one task done separately.
-   - **Rollback:** delete `block/` in your initiative; nothing else changed.
+   - **Notion:** <a new private page | a subpage of your page | local only today>.
+   - **Rollback:** delete `block/` in your initiative; in Notion, trash the page and delete the Worker.
 
-Then say: "Building now. Follow along with the instructor; I'll tell you when it's ready to click." and continue immediately.
+Then say: "Building now. Follow along with the instructor; I'll send one message when it's all done." and continue immediately through steps 3–5 without stopping.
 
 ## 3 · Build
 
@@ -67,46 +77,36 @@ Run these from the kit root. Use the learner's OS shell; on Windows use the Powe
 6. In `I/block/` run `npm run check`, then `npm test`, then `npm run build:block`. Fix your own files until all three pass. Don't edit the data layer to make checks pass; if a check fails there, report it.
 7. Start the preview **detached**, so it outlives your own background tasks (agent background tasks can be killed after about 10 minutes, and the learner's preview would vanish): macOS/Linux `nohup npm run dev > preview.log 2>&1 &`, Windows `Start-Process npm -ArgumentList 'run','dev' -RedirectStandardOutput preview.log -WindowStyle Hidden`. Don't use your app's background-task feature for it. It writes sample data, then runs the local dev shell; no Notion login needed. Read the URL from its output (usually `http://localhost:9873`). Leave it running.
 
-## 4 · Hand over to the learner
+## 4 · Deploy (only if question 5 was asked; no questions, no retries)
 
-Send one short message:
+From `I/block/`, say one short line in chat before each command. At the **first** error: stop deploying, don't retry, don't ask; the local preview is today's result. Note what failed in one sentence for the final message and HANDOFF.md, and leave anything already created in place (say which).
 
-> Ready: open <URL> in Chrome. In the bottom bar choose **Layout → Page**.
-> Try this: 0) is your landscape showing? 1) pick a focus 2) change your mind: pick a different one 3) check nothing got ticked done 4) tick one task done with the separate control.
-> The gear button (**Workspace**) → **Focus** shows the Focus "database": one row for today, updated when you change your mind. That row is what Notion would store.
-> The local preview keeps changes in memory; refreshing the browser resets the sample data. That's expected.
-> Want to see an empty day? Tell me and I'll run `npm run sample -- --empty` (the preview reloads by itself; `npm run sample` brings the tasks back).
-
-Then write `I/HANDOFF.md`: `Mode: demo`, the four answers, files written, check results with times, preview command, what to click, anything unfinished. Under 30 lines.
-
-Don't offer comparison with the public Daylight example; the instructor reveals it after everyone has seen their own build.
-
-In the same message as the hand-over, ask the step 5 question (below), so the learner can click the preview and answer it in one go.
-
-If the learner reports a problem, fix it in their `App.tsx` / `styles.css` only, rerun `npm run check`; the preview reloads by itself.
-
-## 5 · Put it in Notion (one question, then deploy)
-
-Before asking, check quietly in `I/block/` (no writes): `ntn whoami`, then `ntn workers availability --json`. If either fails (not logged in, `customBlocksAvailability` not `enabled`, `canCreateWorker` not `true`, no network), **don't ask and don't retry**. Say plainly: "Your Notion workspace can't take custom blocks from here (<not logged in | plan or permission | offline>), so your local preview is today's result. Everything is saved; the setup check (`/setup-check`) or `finish/README.md` gets you there later." Record it in HANDOFF.md and skip to the closing line below.
-
-Otherwise ask, as the last lines of the hand-over message:
-
-> **Where should it go in Notion?** Paste the link of a page you'd like it on (••• → Copy link), or say **"new page"** and I'll create a private page for you called *Notion Custom Blocks Bootcamp*. It will hold your block and its two small databases (Tasks with a few invented sample tasks, and Focus). Only you can see it. Or say "skip" to keep it local.
-
-The answer is the go. "skip", "no" or silence → stay local. Then, from `I/block/`, one line in chat before each command, stop at the first error (say what failed in one sentence, keep the local preview as the result, no retries):
-
-1. **The page.**
-   - Link given → the page id is the 32 hex characters at the end of the link.
-   - "new page" (or "you decide") → create a private top-level page: `ntn pages create --content $'---\ntitle: Notion Custom Blocks Bootcamp\n---\nYour workshop page. Made by the custom block demo.' --json` and read its id from the output. (Same call through the API: `ntn api v1/pages -d '{"parent":{"workspace":true},"properties":{"title":{"title":[{"text":{"content":"Notion Custom Blocks Bootcamp"}}]}}}'`.) If HANDOFF.md says an earlier run already created that page, don't make a second one: ask the learner to paste its link.
-2. **The Worker.** Name: `daylight-<first name or "me">`, lowercase, hyphens. `ntn workers list` first: if that name exists and this folder has no `workers.json`, add `-2`. Then `ntn workers deploy --name <name>`.
+1. **The page.** Title *Notion Custom Blocks Bootcamp*. Content: `$'---\ntitle: Notion Custom Blocks Bootcamp\n---\nYour workshop page. Made by the custom block demo.'`
+   - A (new private page): `ntn pages create --content <content> --json` (no parent: a private top-level page). Read the new page's id from the output.
+   - B (a link was given): the 32 hex characters at the end of the link are the parent. `ntn pages create --parent page:<parent id> --content <content> --json`, so everything lands in one subpage.
+   - If HANDOFF.md says an earlier run already created this page, don't make a second one: deploy only locally and say so.
+2. **The Worker.** Name: `daylight-<first name or "me">`, lowercase, hyphens. `ntn workers list`: if that name exists and this folder has no `workers.json`, add `-2`. Then `ntn workers deploy --name <name>`.
 3. **The databases, bound to the block.** `NOTION_PARENT_PAGE_ID=<page id> npm run setup -- --seed` (Windows: `$env:NOTION_PARENT_PAGE_ID="<page id>"; npm run setup -- --seed`). It creates **Tasks** (with invented sample tasks dated today) and **Focus** on that page and binds them.
-4. **The block on the page.** `ntn workers customblocks make --key my-day --target <page id> --json`. It creates a custom page under their page; read its link from the output.
-5. Tell the learner:
-   > It's in Notion: <link>. The first time you'll see **Review access** (your profile, Tasks, Focus): click **Allow**. Then pick a focus and open the **Focus** database on your page: one row for today. Reload: still there.
+4. **The block on the page.** `ntn workers customblocks make --key my-day --target <page id> --json`. It creates the block as a custom page under that page; read its link from the output.
 
-Record in HANDOFF.md only "deployed: yes, <date>, page: new private page | your page" (never links, ids or names). If the learner later reports a problem in Notion, fix it locally, rerun the checks, then `ntn workers deploy` (no name the second time).
+Never write page links, ids or names into any file.
 
-Closing line, deployed or not: "Next, in Room 2: *Help me prototype my start page.*"
+## 5 · One final message, then the handoff
+
+Write `I/HANDOFF.md`: `Mode: demo`, the answers, files written, check results with times, preview command, "deployed: yes, <date>, page: new private page | subpage of your page" or "deployed: no — <reason in a few words>", what to click, anything unfinished. Under 30 lines. No links or ids.
+
+Then send **one** message:
+
+> **Done.** Your Daylight: <one line: who/when, landscape, first action, calm/playful>.
+> **Local preview:** <URL>, bottom bar **Layout → Page**. Try: is your landscape showing? Pick a focus, change your mind, check nothing got ticked done, tick one task done with the separate control. The gear button (**Workspace**) → **Focus** shows one row for today.
+> **In Notion:** <link to the block's page>. The first time, click **Allow** under **Review access** (your profile, Tasks, Focus). Then pick a focus and open the **Focus** database on your page: one row for today. Reload: still there.
+> Next, in Room 2, say: **Help me prototype my start page.**
+
+If it wasn't deployed, replace the "In Notion" line with: "**Notion:** <not ready to deploy | deploying stopped at <step>: <reason>>, so today's result is the local preview. Everything is saved; `finish/README.md` or *Help me deploy my custom block* gets it there later."
+
+The local preview keeps changes in memory (a browser refresh resets the sample data); mention it only if the learner asks. Don't offer comparison with the public Daylight example; the instructor reveals it after everyone has seen their own build.
+
+If the learner reports a problem afterwards, fix it in their `App.tsx` / `styles.css` only, rerun `npm run check` (the preview reloads by itself), and if it was deployed, `ntn workers deploy` (no name the second time).
 
 ## Fallback · no Node or install failed
 

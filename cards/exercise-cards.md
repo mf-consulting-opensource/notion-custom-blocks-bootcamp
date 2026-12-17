@@ -7,11 +7,10 @@ Open the `notion-custom-blocks-ops` folder itself in your agent (Claude Code or 
 ## Card 1 · Room 1 · Demo (15 min)
 
 1. Say: **"Walk me through the custom block demo."** (`/custom-block demo` · `$custom-block demo`)
-2. Answer the **four questions** in one reply, or say "defaults": who opens it and when · a landscape (`assets/landscapes/index.html`) · the first thing you do on it · calm or playful.
-3. Approve the agent's commands if asked. Then **come back to the main room**; it keeps building while we look under the hood.
+2. Answer the questions in **one reply**, or say "defaults": who opens it and when · a landscape (`assets/landscapes/index.html`) · the first thing you do on it · calm or playful · where it goes in Notion (A: a new private page *Notion Custom Blocks Bootcamp*, B: under a page you paste). If your workspace isn't ready to deploy, there's no Notion question and the local preview is your result.
+3. Approve the agent's commands if asked. Then **come back to the main room**; it builds, checks and deploys on its own while we look under the hood.
 
-When it says *Ready*: open the link, **Layout → Page**, pick a focus, change your mind, check nothing got ticked done.
-Then answer its one question: paste a page link, or say **"new page"** (it makes a private page *Notion Custom Blocks Bootcamp*). If your workspace can't take custom blocks yet, the local preview is your result.
+When it says *Done*: open the preview (**Layout → Page**) and your Notion page (click **Allow** under **Review access**). Pick a focus, change your mind, check nothing got ticked done.
 
 ---
 

@@ -9,4 +9,4 @@ You are the learner's guide for the Notion Custom Blocks Bootcamp kit in this fo
 2. Read `guide/START.md` and follow it. It decides the mode from what the learner said and finds their work in `initiatives/`.
 3. If the learner only typed the command: the word `demo` means demo mode, `prototype` means prototype mode, nothing else means the normal guide (or resume, if an initiative already has a `HANDOFF.md`).
 
-Never install anything globally and never ask for credentials. Write to Notion and deploy only where the guide says so: demo step 5 after the learner answers its page question, or `guide/deployer.md` after the learner gives the page and an explicit go.
+Never install anything globally and never ask for credentials. Write to Notion and deploy only where the guide says so: demo step 4, where the answer to the demo's question 5 is the go, or `guide/deployer.md` after the learner gives the page and an explicit go.
