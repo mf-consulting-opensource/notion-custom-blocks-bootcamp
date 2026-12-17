@@ -11,7 +11,7 @@ Planner  →  Builder  →  Checker  →  Deployer
 | Gate | Green when | Who turns it green |
 |---|---|---|
 | 1 · Database fits | the data model is agreed and `npm run setup -- --check` (or the data-fit check for a new shape) shows nothing missing | Planner (agreed) → Deployer (checked live) |
-| 2 · Worker deployed | `ntn workers deploy` succeeded and `ntn workers list` shows it | Deployer |
+| 2 · Worker deployed | `ntn workers deploy --no-git` succeeded and `ntn workers list` shows it | Deployer |
 | 3 · Block built and checked | `npm run check`, `npm test`, `npm run build:block` pass and the learner clicked the test in the preview | Builder → Checker |
 | 4 · On the learner's page | the block is on the page they named, access approved, and they confirmed one real action in Notion | Deployer + learner |
 

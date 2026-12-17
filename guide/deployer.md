@@ -25,7 +25,7 @@ Proceed only on a clear yes ("yes", "go", "do it"). If they send only the link, 
 Say one line before each command.
 
 1. `npm run check && npm test && npm run build:block` (still green?).
-2. **Worker:** first time `ntn workers deploy --name <key>-<initiative>`; later `ntn workers deploy`. → Gate 2 green after `ntn workers list` shows it.
+2. **Worker:** first time `ntn workers deploy --no-git --name <key>-<initiative>`; later `ntn workers deploy --no-git`. Always add `--no-git`: your initiative folder is ignored by git on purpose, so ntn can't find the files otherwise. → Gate 2 green after `ntn workers list` shows it.
 3. **Databases:** check first, then create or bind:
    - new: `NOTION_PARENT_PAGE_ID=<page id> npm run setup -- --check`, then `NOTION_PARENT_PAGE_ID=<page id> npm run setup`
    - reuse Tasks: `TASKS_DATA_SOURCE_ID=<id> NOTION_PARENT_PAGE_ID=<page id> npm run setup -- --check`, then without `--check`

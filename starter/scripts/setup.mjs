@@ -74,7 +74,7 @@ if (flag("seed") && !check) {
 
 const definition = definitionId(CAPABILITY)
 if (!definition) {
-  console.log(`Not bound yet: deploy first (ntn workers deploy --name ${CAPABILITY}), then run npm run setup again.`)
+  console.log(`Not bound yet: deploy first (ntn workers deploy --no-git --name ${CAPABILITY}), then run npm run setup again.`)
   process.exitCode = 1
 } else if (check) {
   console.log(`Would bind definition ${definition}. Nothing changed (--check).`)

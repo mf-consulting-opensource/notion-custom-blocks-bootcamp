@@ -19,8 +19,8 @@ Never paste tokens or passwords into a chat or a file. If you're on a work accou
 
 1. **Checks pass locally.** `npm ci` (or `npm install`), `npm run check`, `npm test`, `npm run build:block`.
 2. **Deploy the Worker** — creates one Worker in your workspace. Use a name that is unique to you:
-   `ntn workers deploy --name my-day-<yourname>`
-   Later deploys: `ntn workers deploy`.
+   `ntn workers deploy --no-git --name my-day-<yourname>`
+   Later deploys: `ntn workers deploy --no-git`.
 3. **Create and bind the databases** — creates **Tasks** and **Focus** on the page you choose, and connects the block to them. Copy the page ID from the page's link (the 32 characters at the end).
    `NOTION_PARENT_PAGE_ID=<page id> npm run setup`
    Windows PowerShell: `$env:NOTION_PARENT_PAGE_ID="<page id>"; npm run setup`
@@ -53,6 +53,6 @@ Delete the custom page, the **Tasks** and **Focus** databases, and the Worker (`
 
 ## Change it later
 
-Edit `blocks/my-day/src/App.tsx` / `styles.css`, run the checks, preview with `npm run dev`, then `ntn workers deploy`. Time zone: `blocks/my-day/src/config.ts`. Picture: replace the files in `blocks/my-day/scene/`.
+Edit `blocks/my-day/src/App.tsx` / `styles.css`, run the checks, preview with `npm run dev`, then `ntn workers deploy --no-git`. Time zone: `blocks/my-day/src/config.ts`. Picture: replace the files in `blocks/my-day/scene/`.
 
 Based on the public [Daylight setup guide](https://github.com/mf-consulting-opensource/notion-custom-blocks/blob/8a49cb89e61ef28fe3f4a61417926b74ba203b54/blocks/daylight/AGENTS.md) and Notion's [custom blocks quickstart](https://developers.notion.com/custom-blocks/quickstart).
