@@ -1,4 +1,17 @@
-# What has been tested · v0.3.0
+# What has been tested
+
+## v0.4.0 · custom block kit (17 December 2026, in progress)
+
+| Check | Result |
+|---|---|
+| `/update-kit` from v0.3.1 to v0.4 (Claude Code, Sonnet) with learner files in `initiatives/`, `my-setup/` and a root `BRAND.md` | Fast-forward in about 15 s. All learner files untouched and nothing showed in `git status` |
+| Starter block: `npm ci`, `npm test`, `npm run check` (Node 22.22) | 19 of 19 tests pass, type check clean |
+| "Walk me through the custom block demo." in a fresh clone (Claude Code, first turn) | Routed to demo mode and asked its opening questions in one message |
+| Git ignores `initiatives/<name>/`, `my-setup/`, `my-project/`, root `BRAND.md`, `DESIGN.md`, `design-guide.html`, `starter/node_modules/` | Verified with `git check-ignore` |
+
+The full room-by-room simulations follow on the release branch. Not yet exercised in v0.4: deployment (by design), Windows, the desktop apps.
+
+## v0.3.0 · setup check
 
 Tested on 15 December 2026 on one Mac that was already logged in to `ntn`. Everything else is **untested**. Please report what you see, and we'll help.
 
