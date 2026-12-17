@@ -19,16 +19,26 @@ Consistency matters more than any single choice. In a team workspace, five block
 
 1. **Look first.** Read `BRAND.md`, `DESIGN.md` and `design-guide.html` if they exist. If both files are filled, ask only what the learner wants to change.
 2. **Brand.** If there is no `BRAND.md`:
-   - Ask once: "Do you have brand guidelines, a website or a logo I can work from?" Accept a link, a file, or "no".
+   - Ask once, in the same message as the step 3 questions when both files are missing: "Do you have brand guidelines, a website or a logo I can work from?" Accept a link, a file, or "no".
    - With a source: extract colours, type and voice into a copy of `design/templates/BRAND.md` saved as `BRAND.md` at the folder root and cite the source at the top.
    - Without one: fill the minimum (one accent colour, a neutral, a typeface, three voice words) from the answers. Mark it `status: minimal`.
-3. **Block design.** If there is no `DESIGN.md`, copy `design/templates/DESIGN.md` to `DESIGN.md` at the folder root and fill it in a short grill. Ask **one question at a time** and offer a default the learner can accept with "yes". At most six questions:
-   1. Who sees these blocks: just you, your team, or clients?
+3. **Block design.** If there is no `DESIGN.md`, copy `design/templates/DESIGN.md` to `DESIGN.md` at the folder root and fill it from **one message with up to six numbered questions**, each with a default. Use this format, with `---` between questions:
+
+   ```
+   ❓ **Q1 · Who sees these blocks?** Just you, your team, or clients?
+   ➡️ Default: just you
+   ---
+   ❓ **Q2 · …** …
+   ➡️ Default: …
+   ```
+
+   The learner answers all of them at once (talking is fine) or says "defaults". Ask **one follow-up round** only if an answer is unclear. The questions:
+   1. Who sees these blocks: just you, your team, or clients? (default: just you)
    2. Calm or dense? (default: calm, one focus per block)
    3. Accent colour: from `BRAND.md`, or Notion's blue? (default: brand)
    4. Status colours: Notion's own select colours, or your brand's? (default: Notion's own, so blocks match the databases next to them)
    5. Light and dark mode both? (default: yes)
-   6. Anything you never want to see? (for example, gradients, emoji or all caps)
+   6. Anything you never want to see? (for example, gradients, emoji or all caps; default: nothing)
 4. **Write a living preview.** Generate `design-guide.html`: one page showing the colours, type scale, spacing, buttons, chips, a list row, a card, a toast, and empty, loading and error states, in light and dark mode. Open it for the learner.
 5. **Keep it current.** During any later build:
    - Read both files before writing UI.

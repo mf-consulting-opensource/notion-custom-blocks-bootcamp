@@ -28,7 +28,7 @@ Bring back: a screenshot of your favourite version and the sentence.
 ## Card 3 · Room 3 · Your own block (40 min)
 
 1. Say: **"Help me build my own custom block."** (`/custom-block` · `$custom-block`). Or: "Build a social scheduler."
-2. **Talk.** Long, messy answers are good; use dictation. One question at a time.
+2. **Talk.** It asks in rounds: a few numbered questions at once. Answer them all in one long dictated reply, or say *defaults*.
 3. Click the quick prototypes while it asks. Let it look at your databases (read-only) before it proposes anything.
 4. Watch the board: Database fits · Worker deployed · Block built and checked · On your page. Deploying needs your page and your **go**.
 
@@ -36,7 +36,7 @@ Bring back: a screenshot of your favourite version and the sentence.
 
 ## Card 4 · Partner test (10 min)
 
-Swap screens. Without coaching, your partner tries the success check from the brief (Daylight: *find today's tasks, pick one, switch focus*). Owner: stay silent, write down **one** hesitation. Then fix it, or save it as your next change.
+Swap screens. Without coaching, your partner tries the success check from the brief (scheduler: *turn an idea into a post, drag it to a slot, send it*). Owner: stay silent, write down **one** hesitation. Then fix it, or save it as your next change.
 
 ---
 

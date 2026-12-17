@@ -43,7 +43,7 @@ Real posting, real accounts, images and video, analytics, several people approvi
 
 ## Optional, after class: a real publisher
 
-A free Buffer account with **draft-only** posting is a plausible extension. It's not needed for anything in class and not tested here. Never put API keys in this kit or in chat. See `scheduler/README.md`.
+In class, publishing stays simulated; the agent doesn't build any Buffer part in the session. At the end, its final message says: "Next, at home: real scheduling through Buffer. Make a free Buffer account and say *Help me connect Buffer to my scheduler.*, draft-only first. Never paste API keys into chat." The contract a real publisher must follow is in `scheduler/README.md`. Never put API keys in this kit or in chat.
 
 ## Sample data and helpers
 
