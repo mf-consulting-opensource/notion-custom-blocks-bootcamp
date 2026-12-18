@@ -6,6 +6,7 @@ Same rules as `AGENTS.md` (kept identical on purpose):
 - **Setup check:** when the learner runs `/setup-check` or asks to check their setup, follow `guide/setup-check.md` exactly.
 - **Update the kit:** when the learner says "Update my kit.", asks for new materials, or runs `update-kit`, follow `guide/update-kit.md`.
 - **Custom block** (demo, prototype, build your own, continue, recover, compare, finish): read `guide/START.md` and follow it. Learner files live in `initiatives/YYYY-MM-short-name/`. Never edit `starter/`, `guide/`, `assets/`, `briefs/`, `rescue/`, `compare/`, `finish/`, `scheduler/` or `design/`; copy from them instead.
+- **Shareable screenshots:** for a safe demo screenshot or `shareable`, follow `guide/shareable.md`. Use only fictional data in an offline mockup and stop before sending.
 - **Design guide:** when the learner asks for a design guide or consistent look (or runs `design`), follow `.claude/skills/design/SKILL.md`. `BRAND.md`, `DESIGN.md` and `design-guide.html` at the folder root belong to the learner. Every build reads `BRAND.md` and `DESIGN.md` first when they exist.
 - **Folder layout:** the workshop overview is in `bootcamp/`. Each custom block or app the learner builds gets its own folder `initiatives/YYYY-MM-short-name/`, copied from `initiatives/_template/` (see `initiatives/README.md`). Setup reports go in `my-setup/`.
 - Work only inside this folder. Never overwrite or delete a learner's files in `initiatives/` or `my-setup/`.
